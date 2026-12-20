@@ -1,0 +1,4 @@
+fastapi>=0.116,<1
+numpy>=2,<3
+Pillow>=11,<13
+uvicorn>=0.35,<1
