@@ -3,7 +3,10 @@ import {
   ArrowRight, BookOpen, Image, Layers2, RotateCcw, Shuffle,
 } from "lucide-react";
 import { fetchNoise, fetchSamples } from "./api.js";
-import { LabShell, PlannedPage, useLabPage } from "./LabShell.jsx";
+import { LabShell, useLabPage } from "./LabShell.jsx";
+import DenoiseView from "./DenoiseView.jsx";
+import ComparisonView from "./ComparisonView.jsx";
+import GenerationView from "./GenerationView.jsx";
 import { IMAGE_SIZE, PixelImage, ScientificAnalysis } from "./ScientificAnalysis.jsx";
 
 const INITIAL_STEP = 200;
@@ -159,11 +162,15 @@ function Preview({ sample, preview, loading, error, onRetry, step, maxStep, onSt
 
 export default function App() {
   const page = useLabPage();
+  const isNoisePage = page.id === "bruitage";
+  const isDenoisePage = page.id === "debruitage";
+  const usesSample = isNoisePage || isDenoisePage;
   const [catalog, setCatalog] = useState(null);
   const [catalogError, setCatalogError] = useState(false);
   const [catalogAttempt, setCatalogAttempt] = useState(0);
   const [sampleId, setSampleId] = useState(null);
   const [step, setStep] = useState(INITIAL_STEP);
+  const [denoiseStep, setDenoiseStep] = useState(INITIAL_STEP);
   const [seed, setSeed] = useState(INITIAL_SEED);
   const [pixel, setPixel] = useState({ row: IMAGE_SIZE / 2, column: IMAGE_SIZE / 2 });
   const [analysisOpen, setAnalysisOpen] = useState(true);
@@ -186,7 +193,7 @@ export default function App() {
   }, [catalogAttempt]);
 
   useEffect(() => {
-    if (sampleId == null) return undefined;
+    if (!isNoisePage || sampleId == null) return undefined;
     const controller = new AbortController();
     const params = { sampleId, step, seed, row, column, attempt: previewAttempt };
     const timer = window.setTimeout(() => {
@@ -204,7 +211,7 @@ export default function App() {
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [sampleId, step, seed, row, column, previewAttempt]);
+  }, [isNoisePage, sampleId, step, seed, row, column, previewAttempt]);
 
   const sample = catalog?.samples.find(({ id }) => id === sampleId);
   const resultIsCurrent = result !== null && result.sampleId === sampleId && result.step === step
@@ -212,7 +219,6 @@ export default function App() {
     && result.attempt === previewAttempt;
   const previewError = resultIsCurrent && result.error;
   const preview = result?.sampleId === sampleId ? result.preview : undefined;
-  const isNoisePage = page.id === "bruitage";
   const headerActions = isNoisePage && sample && (
     <button
       type="button"
@@ -228,10 +234,16 @@ export default function App() {
   const actions = (
     <div className="action-bar">
       <h1>{page.title}</h1>
+      {(page.id === "generation" || page.id === "comparaison") && (
+        <nav className="generation-tabs" aria-label="Génération et comparaison">
+          <a href="#generation" aria-current={page.id === "generation" ? "page" : undefined}>Génération</a>
+          <a href="#comparaison" aria-current={page.id === "comparaison" ? "page" : undefined}>DDPM et GAN</a>
+        </nav>
+      )}
     </div>
   );
 
-  const sidebar = isNoisePage && sample ? (
+  const sidebar = usesSample && sample ? (
     <>
       <SamplePicker samples={catalog.samples} activeId={sampleId} onSelect={setSampleId} />
       <SeedControl
@@ -240,81 +252,122 @@ export default function App() {
       />
     </>
   ) : undefined;
-  const rightActions = isNoisePage && sample ? (
+  const rightActions = usesSample && sample ? (
     <>
-      <div className="noise-commands" role="group" aria-label="Commandes du bruitage">
-        <button
-          className="secondary-button clean-image-command"
-          type="button"
-          aria-label="Voir l’image sans bruit"
-          aria-pressed={step === 0}
-          onClick={() => setStep(0)}
-        >
-          <Image size={14} aria-hidden="true" />
-          <span>Sans bruit</span>
-        </button>
-        <button
-          className="secondary-button"
-          type="button"
-          aria-label="Réinitialiser le bruitage"
-          title="Réinitialiser le bruitage"
-          onClick={() => {
-            setStep(INITIAL_STEP);
-            setSeed(INITIAL_SEED);
-            setPreviewAttempt((attempt) => attempt + 1);
-          }}
-        >
-          <RotateCcw size={16} aria-hidden="true" />
-        </button>
-      </div>
-      <StepPresets step={step} maxStep={catalog.max_step} onStep={setStep} />
+      {isDenoisePage && (
+        <div className="vertical-step-control">
+          <label htmlFor="reverse-step">Étape</label>
+          <output className="mono" htmlFor="reverse-step">{denoiseStep}</output>
+          <input
+            id="reverse-step"
+            type="range"
+            min="1"
+            max={catalog.max_step}
+            value={denoiseStep}
+            aria-label="Étape de départ"
+            aria-valuetext={`Étape ${denoiseStep} sur ${catalog.max_step}`}
+            onChange={(event) => setDenoiseStep(Number(event.target.value))}
+          />
+          <span className="mono">/ {catalog.max_step}</span>
+        </div>
+      )}
+      {isNoisePage && (
+        <div className="noise-commands" role="group" aria-label="Commandes du bruitage">
+          <button
+            className="secondary-button clean-image-command"
+            type="button"
+            aria-label="Voir l’image sans bruit"
+            aria-pressed={step === 0}
+            onClick={() => setStep(0)}
+          >
+            <Image size={14} aria-hidden="true" />
+            <span>Sans bruit</span>
+          </button>
+          <button
+            className="secondary-button"
+            type="button"
+            aria-label="Réinitialiser le bruitage"
+            title="Réinitialiser le bruitage"
+            onClick={() => {
+              setStep(INITIAL_STEP);
+              setSeed(INITIAL_SEED);
+              setPreviewAttempt((attempt) => attempt + 1);
+            }}
+          >
+            <RotateCcw size={16} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+      <StepPresets
+        step={isDenoisePage ? denoiseStep : step}
+        maxStep={catalog.max_step}
+        onStep={isDenoisePage ? setDenoiseStep : setStep}
+      />
     </>
   ) : undefined;
 
+  let content;
+  if (page.id === "generation") {
+    content = <GenerationView />;
+  } else if (page.id === "comparaison") {
+    content = <ComparisonView samples={catalog?.samples ?? []} />;
+  } else if (!sample) {
+    content = (
+      <div className="catalog-message" role={catalogError ? "alert" : "status"}>
+        {catalogError ? (
+          <>
+            <p>Impossible de charger MNIST. Vérifiez que FastAPI est démarré.</p>
+            <button className="secondary-button" type="button" onClick={() => {
+              setCatalogError(false);
+              setCatalogAttempt((attempt) => attempt + 1);
+            }}>Réessayer</button>
+          </>
+        ) : <p>Chargement de MNIST…</p>}
+      </div>
+    );
+  } else if (isDenoisePage) {
+    content = (
+      <DenoiseView
+        key={`${sample.id}:${seed}`}
+        sample={sample}
+        seed={seed}
+        step={denoiseStep}
+      />
+    );
+  } else {
+    content = (
+      <>
+        <Preview
+          sample={sample}
+          preview={preview}
+          loading={!resultIsCurrent}
+          error={previewError}
+          onRetry={() => setPreviewAttempt((attempt) => attempt + 1)}
+          step={step}
+          maxStep={catalog.max_step}
+          onStep={setStep}
+          selection={{
+            pixel,
+            showMarker: analysisOpen,
+            onSelect: (position) => {
+              setPixel(position);
+              setAnalysisOpen(true);
+            },
+          }}
+        />
+        <ScientificAnalysis
+          open={analysisOpen}
+          pixel={pixel}
+          frame={resultIsCurrent ? preview : undefined}
+          error={previewError}
+        />
+      </>
+    );
+  }
+
   return (
     <LabShell page={page} headerActions={headerActions} actions={actions} sidebar={sidebar} rightActions={rightActions}>
-      {isNoisePage ? (
-        sample ? (
-          <>
-            <Preview
-              sample={sample}
-              preview={preview}
-              loading={!resultIsCurrent}
-              error={previewError}
-              onRetry={() => setPreviewAttempt((attempt) => attempt + 1)}
-              step={step}
-              maxStep={catalog.max_step}
-              onStep={setStep}
-              selection={{
-                pixel,
-                showMarker: analysisOpen,
-                onSelect: (position) => {
-                  setPixel(position);
-                  setAnalysisOpen(true);
-                },
-              }}
-            />
-            <ScientificAnalysis
-              open={analysisOpen}
-              pixel={pixel}
-              frame={resultIsCurrent ? preview : undefined}
-              error={previewError}
-            />
-          </>
-        ) : (
-          <div className="catalog-message" role={catalogError ? "alert" : "status"}>
-            {catalogError ? (
-              <>
-                <p>Impossible de charger MNIST. Vérifiez que FastAPI est démarré.</p>
-                <button className="secondary-button" type="button" onClick={() => {
-                  setCatalogError(false);
-                  setCatalogAttempt((attempt) => attempt + 1);
-                }}>Réessayer</button>
-              </>
-            ) : <p>Chargement de MNIST…</p>}
-          </div>
-        )
-      ) : <PlannedPage page={page} />}
+      {content}
     </LabShell>
   );
 }

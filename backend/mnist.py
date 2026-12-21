@@ -5,6 +5,7 @@ import os
 import struct
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Literal
 from urllib.request import urlopen
 
 import numpy as np
@@ -13,6 +14,7 @@ from numpy.typing import NDArray
 SOURCE = "https://storage.googleapis.com/cvdf-datasets/mnist/"
 CACHE_DIR = Path(__file__).resolve().parents[1] / ".cache" / "mnist"
 TEST_SPLIT_SIZE = 10_000
+TRAIN_SPLIT_SIZE = 60_000
 IMAGE_SIZE = 28
 
 
@@ -24,10 +26,8 @@ class Sample:
 
 
 def load_samples() -> dict[int, Sample]:
-    images = _read_idx(
-        "t10k-images-idx3-ubyte.gz", (2051, TEST_SPLIT_SIZE, IMAGE_SIZE, IMAGE_SIZE)
-    ).reshape(TEST_SPLIT_SIZE, IMAGE_SIZE, IMAGE_SIZE)
-    labels = _read_idx("t10k-labels-idx1-ubyte.gz", (2049, TEST_SPLIT_SIZE))
+    images = load_images("test")
+    labels = load_labels("test")
     first_by_label = {}
     for index, value in enumerate(labels):
         label = int(value)
@@ -38,6 +38,18 @@ def load_samples() -> dict[int, Sample]:
     if sorted(first_by_label) != list(range(10)):
         raise ValueError("MNIST test split does not contain all ten digit labels.")
     return {first_by_label[label].id: first_by_label[label] for label in range(10)}
+
+
+def load_images(split: Literal["train", "test"]) -> NDArray[np.uint8]:
+    prefix, count = ("train", TRAIN_SPLIT_SIZE) if split == "train" else ("t10k", TEST_SPLIT_SIZE)
+    return _read_idx(
+        f"{prefix}-images-idx3-ubyte.gz", (2051, count, IMAGE_SIZE, IMAGE_SIZE)
+    ).reshape(count, IMAGE_SIZE, IMAGE_SIZE)
+
+
+def load_labels(split: Literal["train", "test"]) -> NDArray[np.uint8]:
+    prefix, count = ("train", TRAIN_SPLIT_SIZE) if split == "train" else ("t10k", TEST_SPLIT_SIZE)
+    return _read_idx(f"{prefix}-labels-idx1-ubyte.gz", (2049, count))
 
 
 def _read_idx(filename: str, header: tuple[int, ...]) -> NDArray[np.uint8]:
