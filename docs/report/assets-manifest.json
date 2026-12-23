@@ -1,0 +1,583 @@
+{
+  "report": {
+    "file": "rapport.pdf",
+    "pages": 40,
+    "cover_date": "23 décembre 2026",
+    "kind": "French course/exam report; not a new experimental reproduction"
+  },
+  "provenance_note": "Sources and licenses reproduce the documented notices; remaining logo and historical-artifact uncertainties are retained. No blanket license is added to the report text or project code.",
+  "assets": [
+    {
+      "files": [
+        "illustrations-verifiees/derives/YOLO.jpg"
+      ],
+      "author": "MTheiler",
+      "source": "https://commons.wikimedia.org/wiki/File:Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg",
+      "date_as_documented": "2019 (téléversement)",
+      "license": "CC BY-SA 4.0",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description_and_limits": "Photographie réelle annotée par YOLOv3/OpenCV, exemple pédagogique Commons, pas une figure d’article.",
+      "modifications": "Redimensionnement ; aucune nouvelle détection."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/Necker.png"
+      ],
+      "author": "BenFrantzDale",
+      "source": "https://commons.wikimedia.org/wiki/File:Necker_cube.svg",
+      "date_as_documented": "2007",
+      "license": "CC BY-SA 3.0 (licence choisie parmi les licences proposées)",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description_and_limits": "Schéma pédagogique moderne d’une ambiguïté perceptive, pas la planche originale de Necker.",
+      "modifications": "Rasterisation fidèle dans Edge existant, rognage des marges, redimensionnement."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/SEAC.jpg"
+      ],
+      "author": "National Institute of Standards and Technology",
+      "source": "https://commons.wikimedia.org/wiki/File:SEACComputer_014.jpg",
+      "date_as_documented": "Fiche : 25 juin 1980 ; date de prise de vue non établie",
+      "license": "Domaine public aux États-Unis selon la notice (œuvre du gouvernement fédéral)",
+      "license_or_conditions_url": "https://commons.wikimedia.org/wiki/File:SEACComputer_014.jpg#Licensing",
+      "description_and_limits": "Photographie d’installations SEAC. Ni identification du scanner de Kirsch, ni datation photographique en 1957 démontrées.",
+      "modifications": "Redimensionnement et compression JPEG."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/Canny-paire.jpg"
+      ],
+      "author": "Babujayan",
+      "source": "https://commons.wikimedia.org/wiki/File:Large_Scaled_Forest_Lizard.jpg",
+      "date_as_documented": "2008",
+      "license": "CC BY 3.0",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by/3.0/",
+      "description_and_limits": "Photographie réelle, source visuelle du dérivé Canny.",
+      "modifications": "Redimensionnement ; montage vertical avec le dérivé de contours."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/Canny-paire.jpg"
+      ],
+      "author": "Alar Akilbekov, dérivé de Babujayan",
+      "source": "https://commons.wikimedia.org/wiki/File:Canny_Walkthrough_5_Hysteresis_2026.png",
+      "date_as_documented": "28 février 2026",
+      "license": "CC BY 3.0",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by/3.0/",
+      "description_and_limits": "Étape d’hystérésis, voisinage à 8 connexions ; dérivé de Canny_Walkthrough_4_Double_Threshold.png par Babujayan. Exemple moderne, pas figure historique de 1986.",
+      "modifications": "Montage vertical avec la photographie ; aucun nouveau calcul de contours."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/unet-lisible.pdf",
+        "illustrations-verifiees/derives/unet-lisible.tex"
+      ],
+      "author": "Mehrdad Yazdani",
+      "source": "https://commons.wikimedia.org/wiki/File:Example_architecture_of_U-Net_for_producing_k_256-by-256_image_masks_for_a_256-by-256_RGB_image.png",
+      "date_as_documented": "2019",
+      "license": "CC BY-SA 4.0",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description_and_limits": "Exemple de segmentation 256 × 256 RGB ; ni figure originale de Ronneberger, ni architecture DDPM locale.",
+      "modifications": "Adaptation typographique du détail inférieur déjà recadré : huit blocs et les mêmes connexions, avec lettres vectorielles lisibles ; les prolongements supérieurs indiquent la continuité avec le reste du réseau source. Aucun conditionnement temporel ajouté. Original de Yazdani et ancien recadrage conservés. Adaptation CC BY-SA 4.0."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/projection-lisible.pdf",
+        "illustrations-verifiees/derives/projection-lisible.tex",
+        "illustrations-verifiees/derives/projection-sans-libelles.png"
+      ],
+      "author": "Christian Bräuer-Burchardt, Roland Ramm, Peter Kühmstedt, Gunther Notni",
+      "source": "https://doi.org/10.3390/s22197540",
+      "date_as_documented": "2022",
+      "license": "CC BY 4.0",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by/4.0/",
+      "description_and_limits": "Sensors 22(19), 7540, figure 1. Schéma publié de projection centrale ; aucune attribution tierce distincte dans la légende consultée.",
+      "modifications": "Copie du schéma publié : retrait des trois petits libellés dans des masques blancs limités au texte, traduction en français et déplacement dans un bandeau en caractères vectoriels lisibles. Rayons et objet conservés. Dérivé typographique compilé avec MiKTeX ; original non modifié."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/SIFT-detail.png"
+      ],
+      "author": "Florian Rançon, Lionel Bombrun, Barna Keresztes, Christian Germain",
+      "source": "https://doi.org/10.3390/rs11010001",
+      "date_as_documented": "2019 (publication en ligne le 20 décembre 2018)",
+      "license": "CC BY 4.0",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by/4.0/",
+      "description_and_limits": "Remote Sensing 11(1), 1, figure 6, première carte de points SIFT sur feuille saine ; application moderne.",
+      "modifications": "Recadrage première vignette du PNG 2499 × 1462, rectangle (0,0,624,643) ; redimensionnement."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/AlexNet-detail.png"
+      ],
+      "author": "Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola",
+      "source": "https://commons.wikimedia.org/wiki/File:AlexNet_block_diagram.svg",
+      "date_as_documented": "2023, dépôt Commons en 2024",
+      "license": "CC BY-SA 4.0",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description_and_limits": "Schéma pédagogique tiré de Dive into Deep Learning. L’image entière compare LeNet et AlexNet ; l’extrait ne montre que l’entrée et les premières couches d’AlexNet. Pas la figure originale de NIPS 2012.",
+      "modifications": "Rasterisation Commons existante, transparence composée sur fond blanc ; recadrage pixels (492,846,960,1433). Affichage agrandi dans le rapport, plafond de hauteur porté de 4,4 à 6,6 cm ; aucun nouveau recadrage."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/Bayes-table.png"
+      ],
+      "author": "Cmglee (CMG Lee)",
+      "source": "https://commons.wikimedia.org/wiki/File:Bayes_theorem_visualisation.svg",
+      "date_as_documented": "Date non retenue",
+      "license": "CC BY-SA 3.0 (licence choisie)",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description_and_limits": "Schéma pédagogique Commons, effectifs fictifs A : astigmatisme, B : barbe. Ce n’est pas une étude médicale.",
+      "modifications": "Rasterisation Commons, fond blanc, recadrage table supérieure (0,0,960,440)."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/GAN-D2L.png"
+      ],
+      "author": "Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola",
+      "source": "https://en-v2.d2l.ai/chapter_generative-adversarial-networks/gan.html",
+      "date_as_documented": "Version 1.0.3 du livre",
+      "license": "CC BY-SA 4.0",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "description_and_limits": "Dive into Deep Learning, figure 20.1.1 ; schéma de livre, pas une scène synthétisée. Version archivée du livre utilisée, plutôt que le nouveau schéma du site remanié en 2026.",
+      "modifications": "Rasterisation fidèle du SVG dans Edge existant, suppression des marges."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/Luo-chaine.png",
+        "illustrations-verifiees/derives/Luo-posterieur.png",
+        "illustrations-verifiees/derives/Luo-score.png",
+        "illustrations-verifiees/derives/Luo-modes.png"
+      ],
+      "author": "Calvin Luo",
+      "source": "https://arxiv.org/abs/2208.11970",
+      "date_as_documented": "2022, arXiv:2208.11970v1",
+      "license": "CC BY 4.0, lien de licence explicite sur arXiv",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by/4.0/",
+      "description_and_limits": "Understanding Diffusion Models: A Unified Perspective, prépublication. Figures 3 p.7, 5 p.11, 6 p.18. Graphiques et schémas ; les photographies ne sont pas reprises dans les PNG intégrés.",
+      "modifications": "Figures 3 et 5 : recadrages PDF (195,595,340,730) et (195,580,340,730), puis masquage blanc des fragments de transitions voisines, sans changement des symboles conservés. Figure 5 : partie basse hors détail supprimée. Figure 6 : panneaux séparés (318,506,508,698) et (78,510,313,695), coordonnées PDF depuis le bas. PNG 1600 px, pas de synthèse ni nouvelle simulation."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/Segmentation-Cepa.png"
+      ],
+      "author": "Martin Čepa",
+      "source": "https://doi.org/10.3390/mps1040043",
+      "date_as_documented": "2018",
+      "license": "CC BY 4.0, mention explicite p.8",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by/4.0/",
+      "description_and_limits": "Methods and Protocols 1(4),43, figure 5 p.4 : micrographie en champ clair et contour d’une zone cellulaire segmentée ; résultat publié extérieur.",
+      "modifications": "Extraction de l’image carrée incorporée à la page 4 (1208 × 1209), sans modifier le contenu, redimensionnement."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/derives/Guo-calibration.png"
+      ],
+      "author": "Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger",
+      "source": "https://proceedings.mlr.press/v70/guo17a.html",
+      "date_as_documented": "2017",
+      "license": "CC BY 4.0 selon les conditions générales de publication PMLR",
+      "license_or_conditions_url": "https://proceedings.mlr.press/pmlr-license-agreement.html",
+      "description_and_limits": "ICML, PMLR 70,1321–1330, figure 1 p.1321 : fiabilité LeNet et ResNet sur CIFAR-100. Conditions générales vérifiées ; exemplaire signé du contrat particulier non consulté.",
+      "modifications": "Recadrage des panneaux inférieurs, coordonnées PDF (304,371,541,493), rasterisation ; données et graphiques des auteurs, pas mesure locale."
+    },
+    {
+      "files": [
+        "illustrations-verifiees/originaux/Holdout_2011.jpg"
+      ],
+      "author": "Joan.domenech91",
+      "source": "https://commons.wikimedia.org/wiki/File:Holdout_Method.jpg",
+      "date_as_documented": "2011",
+      "license": "CC BY-SA 3.0",
+      "license_or_conditions_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "description_and_limits": "Schéma pédagogique de séparation fixe entraînement/test, libellés catalans. Ni validation croisée k-fold, ni preuve de mise en œuvre locale.",
+      "modifications": "Redimensionnement uniquement."
+    },
+    {
+      "files": [
+        "niepce.jpg"
+      ],
+      "author": "Joseph Nicéphore Niépce",
+      "source": "https://commons.wikimedia.org/wiki/File:Joseph_Niepce_First_Picture.jpg",
+      "license": "Public domain according to the Commons notice; jurisdictional limits remain",
+      "modifications": "Resized reproduction.",
+      "description_and_limits": "Point de vue du Gras, circa 1826–1827; predates digital computer vision."
+    },
+    {
+      "files": [
+        "kirsch.jpg"
+      ],
+      "author": "National Institute of Standards and Technology",
+      "source": "https://www.nist.gov/mathematics-statistics/first-digital-image",
+      "license": "Public domain in the United States according to the NIST attribution",
+      "modifications": "Resized.",
+      "description_and_limits": "NIST document published in 2007, showing the image digitized in 1957 by Russell Kirsch’s team."
+    },
+    {
+      "files": [
+        "hermann.png"
+      ],
+      "author": "Mrmw",
+      "source": "https://commons.wikimedia.org/wiki/File:HermannGrid.svg",
+      "license": "CC0 1.0; https://creativecommons.org/publicdomain/zero/1.0/",
+      "modifications": "SVG rasterization and resizing.",
+      "description_and_limits": "2020 rendition of the historical Hermann grid."
+    },
+    {
+      "files": [
+        "mnist-exemple.png"
+      ],
+      "author": "Suvanjanprasai",
+      "source": "https://commons.wikimedia.org/wiki/File:MNIST_dataset_example.png",
+      "license": "CC BY-SA 4.0; https://creativecommons.org/licenses/by-sa/4.0/",
+      "modifications": "Resized.",
+      "description_and_limits": "External 2024 MNIST collage, not output from this project."
+    },
+    {
+      "files": [
+        "stereo-jang.png"
+      ],
+      "author": "M. Jang, H. Yoon, S. Lee, J. Kang and S. Lee",
+      "source": "https://doi.org/10.3390/s22093332",
+      "license": "CC BY 4.0; https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Figure 1 resized.",
+      "description_and_limits": "Published stereo-matching example from Sensors 22(9), 3332 (2022); not local results."
+    },
+    {
+      "files": [
+        "wang-figure1.png",
+        "wang-figure4.png"
+      ],
+      "author": "J. Wang, Q. Xia and B. Xia",
+      "source": "https://doi.org/10.3390/math10173107",
+      "license": "CC BY 4.0; https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Figures 1 and 4 resized.",
+      "description_and_limits": "Published image-restoration examples from Mathematics 10(17), 3107 (2022); not DDPM results from this repository."
+    },
+    {
+      "files": [
+        "logo-mit-fsr.png"
+      ],
+      "author": "Institutional logo shown in a Faculté des Sciences de Rabat document",
+      "source": "https://fsr.ac.ma/sites/default/files/preselections/m_ecrit/Master_IT_TAM.pdf",
+      "license": "Reuse conditions remain unverified",
+      "modifications": "Logo only extracted from page 1 and resized.",
+      "description_and_limits": "No student list is included. The logo source does not by itself establish the group’s formal faculty affiliation."
+    },
+    {
+      "files": [
+        "logo-um5.png"
+      ],
+      "author": "Université Mohammed V de Rabat attribution; exact origin of the provided preview copy unconfirmed",
+      "source": "https://www.um5.ac.ma/um5/node/1121",
+      "license": "Origin and reuse authorization remain to be confirmed",
+      "modifications": "Provided preview copy resized.",
+      "description_and_limits": "User-supplied preview associated with UM5 events; not certified as an original institutional download."
+    },
+    {
+      "files": [
+        "capture-bruitage.png",
+        "capture-debruitage-detail.png",
+        "capture-comparaison-detail.png"
+      ],
+      "author": "Project report group; authentic screenshots of this application",
+      "source": "../../README.md",
+      "license": "No blanket license granted by this import",
+      "modifications": "Some screenshots cropped to remove empty margins; displayed values not altered.",
+      "description_and_limits": "Earlier authorized local interactions, not a newly reproduced benchmark. The 0.033 display is noise-prediction MSE, not image-reconstruction MSE."
+    },
+    {
+      "files": [
+        "apercus.png"
+      ],
+      "author": "Project report group; archived model outputs",
+      "source": "../../README.md",
+      "license": "No blanket license granted by this import",
+      "modifications": "First twelve archived previews per model arranged in stored order and enlarged by nearest-neighbour interpolation.",
+      "description_and_limits": "Derived from local comparison.json. Current weights are not certified as the exact weights behind the historical previews. The cache and weights are not included."
+    },
+    {
+      "files": [
+        "architecture-visuelle.jpg",
+        "architecture.html",
+        "sources-icones.json",
+        "icones-iconify/LICENSE-CC0.txt",
+        "icones-iconify/css-3.svg",
+        "icones-iconify/fastapi.svg",
+        "icones-iconify/javascript.svg",
+        "icones-iconify/numpy.svg",
+        "icones-iconify/python.svg",
+        "icones-iconify/pytorch-icon.svg",
+        "icones-iconify/react.svg",
+        "icones-iconify/vitejs.svg"
+      ],
+      "author": "Report group for the explanatory diagram; Gil Barbara for SVG Logos icons",
+      "source": "https://github.com/gilbarbara/logos",
+      "license": "SVG Logos icons: CC0 1.0; trademark rights remain separate",
+      "modifications": "HTML/CSS diagram assembled from repository roles and flows; icon colors preserved.",
+      "description_and_limits": "Explanatory project diagram, not an application screenshot. Offline HTML and original icon files included; CC0 license text included."
+    }
+  ],
+  "files": [
+    {
+      "path": "apercus.png",
+      "bytes": 27275,
+      "sha256": "9a086250007cee289324afd3c434ca4996dbc3e8dba984a7743d0e15cef5b14a"
+    },
+    {
+      "path": "architecture-projet.tex",
+      "bytes": 5763,
+      "sha256": "a945d585a916a1e072f2f695ecb15e6065d6d2b3391fc0008a7b504441de54e1"
+    },
+    {
+      "path": "architecture-visuelle.jpg",
+      "bytes": 114006,
+      "sha256": "e0531008fde877c88ce9777b8b86bb162caab87395d458ed43101e2549230296"
+    },
+    {
+      "path": "architecture.html",
+      "bytes": 3306,
+      "sha256": "f016df325c085f0eaf04337eee1a828e5a9fea04008a7a749b73b9ea4bf5b07c"
+    },
+    {
+      "path": "capture-bruitage.png",
+      "bytes": 52999,
+      "sha256": "a6615cbb3e28d5fbd67342cf0eedc68449f989dd7e1dc651713028f5615a9938"
+    },
+    {
+      "path": "capture-comparaison-detail.png",
+      "bytes": 142948,
+      "sha256": "49c5e71c9ee9597c3ed9968c18440698e05d2d0800732c59a75253f7aa3a2e65"
+    },
+    {
+      "path": "capture-debruitage-detail.png",
+      "bytes": 176308,
+      "sha256": "6e4cbcce81f55df43e76dc9440b6c65a616abb3229620f3fb7262a5faf2337bd"
+    },
+    {
+      "path": "chapitre-histoire.tex",
+      "bytes": 13784,
+      "sha256": "7527272ff7a58388fbb65c61f88ac63d46aeabb4a8983f5098fdcdde30757be6"
+    },
+    {
+      "path": "chapitre-theories.tex",
+      "bytes": 39449,
+      "sha256": "66c00ef973a7f48c57fcbe75b53bb77bb4c15976674716f19972de7fe624cd90"
+    },
+    {
+      "path": "chapitres.tex",
+      "bytes": 12662,
+      "sha256": "d5dcffea713862e13de5d5cd10536c730e3a6618d76de6c25805141eefbcf170"
+    },
+    {
+      "path": "hermann.png",
+      "bytes": 437,
+      "sha256": "fe36030f3181205d561565f8ac62077d52a7072b7f9db8b76272ec5aad5bbfe4"
+    },
+    {
+      "path": "icones-iconify/LICENSE-CC0.txt",
+      "bytes": 6671,
+      "sha256": "4d2eef679d5faf924534bcc132646322e9a852ce50ae5616694e0b95f7b8275d"
+    },
+    {
+      "path": "icones-iconify/css-3.svg",
+      "bytes": 842,
+      "sha256": "f92b5a117e10c576f5fb44e3196b86c18ecdcadb54f7ff0104f9cbb12674c488"
+    },
+    {
+      "path": "icones-iconify/fastapi.svg",
+      "bytes": 3409,
+      "sha256": "fa01801860348f9f25acfad694d6d95499529ce41360a684010a39607c88abfa"
+    },
+    {
+      "path": "icones-iconify/javascript.svg",
+      "bytes": 818,
+      "sha256": "052cd103f93051fa5d23c8a4587073e32dd494feea145b4a6518770f2fc678a5"
+    },
+    {
+      "path": "icones-iconify/numpy.svg",
+      "bytes": 795,
+      "sha256": "8dddec536a41da290d4b1d832ba52ad48b00dab6099f713f695526e2ae9cdbfb"
+    },
+    {
+      "path": "icones-iconify/python.svg",
+      "bytes": 1288,
+      "sha256": "19b617da5100f6e9b5091216af1bdfb39994bee38c8c93113edf4da790144c2a"
+    },
+    {
+      "path": "icones-iconify/pytorch-icon.svg",
+      "bytes": 563,
+      "sha256": "f5a0efafc9217f9fe5996104e98440d8bbd4937e0d128dbd328c17ec15eb8efa"
+    },
+    {
+      "path": "icones-iconify/react.svg",
+      "bytes": 3667,
+      "sha256": "2a2b62fbf146746df0316270f3bb100951d549b75e23b569d214711f3435601c"
+    },
+    {
+      "path": "icones-iconify/vitejs.svg",
+      "bytes": 1209,
+      "sha256": "da3d7638d5f61789c93d75fed7c84217df6453f856c63af97c4bbc9ba5fa8228"
+    },
+    {
+      "path": "illustrations-verifiees/derives/AlexNet-detail.png",
+      "bytes": 44500,
+      "sha256": "251a38711359286543927425d1b118f1723d920028180e6c0553771db21481f5"
+    },
+    {
+      "path": "illustrations-verifiees/derives/Bayes-table.png",
+      "bytes": 84568,
+      "sha256": "a9a6bee55bd0472b0f45555748db4f190febab0ec7e454f80861b2a40545bd3f"
+    },
+    {
+      "path": "illustrations-verifiees/derives/Canny-paire.jpg",
+      "bytes": 502602,
+      "sha256": "6edf1d497139b623e8591910a80ac0dc1ad225d0ce62efab0bf90d578572def9"
+    },
+    {
+      "path": "illustrations-verifiees/derives/GAN-D2L.png",
+      "bytes": 44042,
+      "sha256": "e177d56137ed9a935e3dd2101c4eb3595ef901d2b5c16240fd9ca6872568655f"
+    },
+    {
+      "path": "illustrations-verifiees/derives/Guo-calibration.png",
+      "bytes": 86382,
+      "sha256": "e3e2add14856e49e86d01d8daa4dc4bf581f6c999ad11e855fac6531b657164a"
+    },
+    {
+      "path": "illustrations-verifiees/derives/Luo-chaine.png",
+      "bytes": 59264,
+      "sha256": "53c051b632e3814a5b3e8315fbe79590a838d74d581696b58cf9eee1daff682b"
+    },
+    {
+      "path": "illustrations-verifiees/derives/Luo-modes.png",
+      "bytes": 979279,
+      "sha256": "c38ec9d1e3ff719255d0d80dd4eee33b148c75e183e10ba9c5041137a7f56ded"
+    },
+    {
+      "path": "illustrations-verifiees/derives/Luo-posterieur.png",
+      "bytes": 61032,
+      "sha256": "54de0940a3fc2fe3d3e857e7c57f360f4ac54f1bb64357676ace97ab6afe4b9b"
+    },
+    {
+      "path": "illustrations-verifiees/derives/Luo-score.png",
+      "bytes": 541079,
+      "sha256": "93a44e6eff43d92cbd166c8ef7b1ce4973defd1fb0dfce35a9756161d2838b48"
+    },
+    {
+      "path": "illustrations-verifiees/derives/Necker.png",
+      "bytes": 6516,
+      "sha256": "8d4ed31b0387bdfa8b135cbeee8589a08885f7ca1a69b0436569718bf5921728"
+    },
+    {
+      "path": "illustrations-verifiees/derives/SEAC.jpg",
+      "bytes": 827264,
+      "sha256": "e2fe728e323c336badff97512ce2068ffa1e95523a2c4d922c2aa016cd35b7b4"
+    },
+    {
+      "path": "illustrations-verifiees/derives/SIFT-detail.png",
+      "bytes": 451645,
+      "sha256": "47e781f3dd2659ee133c1b484db720c9b940eb43dce3be7be9ccf51c2e83cb81"
+    },
+    {
+      "path": "illustrations-verifiees/derives/Segmentation-Cepa.png",
+      "bytes": 720477,
+      "sha256": "19a99803781ea97b3e72f62f35f8f770f9e742b3a4d9f01bd28682290ba9aeac"
+    },
+    {
+      "path": "illustrations-verifiees/derives/YOLO.jpg",
+      "bytes": 372976,
+      "sha256": "242724ddd5eb37b9f31b320f61bd94b659c322c558f6ef07ba6e1f98a127427d"
+    },
+    {
+      "path": "illustrations-verifiees/derives/projection-lisible.pdf",
+      "bytes": 559408,
+      "sha256": "3ee75f74a50e067ef8e1f1c47d978c43a36a2bec5111e8acd65aa3ca6781e558"
+    },
+    {
+      "path": "illustrations-verifiees/derives/projection-lisible.tex",
+      "bytes": 966,
+      "sha256": "9acb0800a5e61164b62436e2ad4e5fcf4bfb2fc36124db47b1a94ec04d17c6b5"
+    },
+    {
+      "path": "illustrations-verifiees/derives/projection-sans-libelles.png",
+      "bytes": 531358,
+      "sha256": "7e386431d62bd7e2cbc61bb0cfd23005c17bc032c7acdd1a0306af8a4c4b3be1"
+    },
+    {
+      "path": "illustrations-verifiees/derives/unet-lisible.pdf",
+      "bytes": 31775,
+      "sha256": "14e424301c438d3df5ba44ca7e148b7137b5277bf15c756b87ac4953440be5bf"
+    },
+    {
+      "path": "illustrations-verifiees/derives/unet-lisible.tex",
+      "bytes": 1253,
+      "sha256": "4e9154d3da20be5caa013f6b02e4499eb0b0ffecafcf186973310656c8df44bd"
+    },
+    {
+      "path": "illustrations-verifiees/originaux/Holdout_2011.jpg",
+      "bytes": 74484,
+      "sha256": "bd26a87bc4064a5009cc5b782378b7c91c9e0f06760595af25261d96bc30d1c8"
+    },
+    {
+      "path": "kirsch.jpg",
+      "bytes": 73128,
+      "sha256": "224c9c49772ba70f4927e6d982cf7103a4bc98a9e2873089fdfd00f9ff233cad"
+    },
+    {
+      "path": "logo-mit-fsr.png",
+      "bytes": 12589,
+      "sha256": "d8919c202fda49243c36194dbe6417a9e30a114de198c2a20695c1935b71511d"
+    },
+    {
+      "path": "logo-um5.png",
+      "bytes": 16589,
+      "sha256": "fa2317c4055f0854ec184b6232057a169246d5a04e04619d652e5e29c6ffa92e"
+    },
+    {
+      "path": "mnist-exemple.png",
+      "bytes": 81766,
+      "sha256": "ede904ec746101b3efc170482fb1987a056fb014272a9d1d25557b892a5c9667"
+    },
+    {
+      "path": "niepce.jpg",
+      "bytes": 9669,
+      "sha256": "e7a75ef1acc7ea5c9b5f58c35b123c624444443f508d1adc1cf422b097bae9c3"
+    },
+    {
+      "path": "protocole-complement.tex",
+      "bytes": 2092,
+      "sha256": "48648298586b8991365f2ca9327b3dfca25027f4465041284550ec508903306b"
+    },
+    {
+      "path": "rapport.pdf",
+      "bytes": 20412358,
+      "sha256": "101d36429c8450cd10fef4c2d18d8b6f9e5626264d52bbafc309b29241f0bb36"
+    },
+    {
+      "path": "rapport.tex",
+      "bytes": 21107,
+      "sha256": "fe7c424111a3487ffb4c6c5c48007653375126c8f803796dac098d45ca1d09a3"
+    },
+    {
+      "path": "sources-icones.json",
+      "bytes": 1631,
+      "sha256": "675390b7637920bb036f226e10dea9ffd9e8f223b0d842ecf3e52ae1fc7cbf4b"
+    },
+    {
+      "path": "stereo-jang.png",
+      "bytes": 3369884,
+      "sha256": "e998b9a630f6f62c0009e511c7b629773e32883b19126af79b9d465595781456"
+    },
+    {
+      "path": "wang-figure1.png",
+      "bytes": 6991269,
+      "sha256": "ff01e55f8c6948775a279ed5eedf3bd22a14d371441fab93ee8c58c7908083a7"
+    },
+    {
+      "path": "wang-figure4.png",
+      "bytes": 1250966,
+      "sha256": "d68b58c3c49729a77184b146a0c1c2d830b896dd9db821cf08a17291d649b8c6"
+    }
+  ]
+}

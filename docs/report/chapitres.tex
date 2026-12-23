@@ -1,0 +1,94 @@
+\pdfdest name{intro} xyz
+\section*{Introduction générale}
+\addcontentsline{toc}{section}{Introduction générale}
+\illustrecote{illustrations-verifiees/derives/YOLO.jpg}{Détection sur une photographie réelle. MTheiler, 2019, CC BY-SA 4.0 ; redimensionnée \cite{yoloimage}.}{La vision par ordinateur cherche à relier des images à des propriétés du monde : formes, catégories, profondeur ou mouvement. Elle associe optique, géométrie, traitement du signal, probabilités et apprentissage. Le problème ne se réduit pas à lire une matrice de pixels. Une projection perd de la profondeur, un capteur introduit des perturbations et une occultation retire de l'information. Des observations proches peuvent ainsi avoir plusieurs explications \cite{szeliski}, chapitres 1 et 2.}
+
+Une question générale guide ce rapport : comment construire une interprétation ou une image plausible à partir d'une information visuelle partielle, et comment évaluer ce que le système a effectivement appris ? La reconnaissance, la restauration et la génération donnent des réponses complémentaires. La première décide d'une catégorie, la deuxième estime une information dégradée et la troisième produit un échantillon d'une distribution. Leurs objectifs, leurs données et leurs critères ne sont donc pas interchangeables \cite{book}, chapitres 5 et 20.
+
+Les modèles de diffusion constituent un cas d'étude particulièrement explicite. Une corruption définie mathématiquement fournit des cibles d'apprentissage ; un prédicteur de bruit permet ensuite de paramétrer des transitions inverses. Cette construction met en relation problèmes inverses, réseaux multi-échelles et modélisation probabiliste. Elle invite aussi à séparer la qualité d'une prédiction de bruit, la qualité des images finales et le coût de génération \cite{ho}, sections 2 et 3.
+
+Le premier chapitre retrace l'histoire générale de la vision, de la numérisation aux représentations apprises et aux modèles génératifs. Le deuxième organise les fondements dans un ordre progressif : image et bruit, caractéristiques et tâches, géométrie et inférence, puis génération et diffusion. Le troisième analyse une application locale DDPM sur MNIST et une comparaison archivée avec un GAN. Le quatrième relie les enseignements et les défis documentés.
+
+La méthode du rapport est une étude de références scientifiques complétée par une lecture du dépôt et de ses artefacts. Les figures publiées sont attribuées à leurs auteurs ; les schémas du projet sont explicatifs ; les captures de l'interface montrent des interactions ponctuelles. Les résultats archivés ne sont pas présentés comme une nouvelle expérience. La consigne originale fixe les objectifs de l'application \cite{consigne} ; l'organisation générale adoptée ici est un choix de rédaction.
+
+La grille de couverture rappelle la dépendance de la perception au contexte, sans valider les modèles étudiés \cite{hermann,grille}.
+
+\chapitre{Histoire et évolution de la vision}
+\noindent\begin{minipage}{.23\textwidth}\includegraphics[width=\linewidth]{niepce.jpg}\end{minipage}\hfill\begin{minipage}{.73\textwidth}\small\textbf{Repère historique.} J. N. Niépce, \emph{Point de vue du Gras}, vers 1826--1827. Reproduction redimensionnée, Wikimedia Commons, domaine public selon la fiche source \cite{niepce}. Cette photographie précède la vision numérique.\end{minipage}\par\vspace{.6em}
+
+\input{chapitre-histoire.tex}
+
+\chapitre{Théories et concepts de la vision}
+\noindent\begin{minipage}{.16\textwidth}\includegraphics[width=\linewidth]{kirsch.jpg}\end{minipage}\hfill\begin{minipage}{.80\textwidth}\small\textbf{Repère historique.} Image numérisée par l'équipe de Russell Kirsch en 1957, document NIST publié en 2007. Redimensionné, domaine public aux États-Unis \cite{kirsch}. Elle illustre l'échantillonnage d'une photographie.\end{minipage}\par\vspace{.6em}
+
+\input{chapitre-theories.tex}
+
+\chapitre{Projet local et résultats archivés}
+\noindent\begin{minipage}{.25\textwidth}\includegraphics[width=\linewidth]{mnist-exemple.png}\end{minipage}\hfill\begin{minipage}{.71\textwidth}\small\textbf{Repère de données.} Exemples MNIST réels assemblés par Suvanjanprasai, 2024, CC BY-SA 4.0, redimensionnés \cite{mnistimage}. Ce montage extérieur illustre le corpus et ne provient pas des sorties du projet.\end{minipage}\par\vspace{.6em}
+\subsection{Données et implémentation}
+Le projet utilise MNIST, avec des images de $28\times28$ pixels en niveaux de gris normalisées dans $[-1,1]$. Son calendrier linéaire utilise 1000 pas et des valeurs de $\beta_t$ allant de 0,0001 à 0,02. La vue de bruitage réemploie le même bruit pour une graine fixée, ce qui illustre des marginales couplées et non une trajectoire simulée pas à pas. Le bornage intervient à la conversion pour affichage \cite{code}.
+
+Le U-Net local utilise les résolutions $28\rightarrow14\rightarrow7\rightarrow14\rightarrow28$ et 16, 32 puis 48 canaux dans l'encodeur. Une représentation sinusoïdale du temps est projetée en 64 composantes et injectée dans les blocs résiduels. Les caractéristiques de l'encodeur sont concaténées à celles du décodeur. Le script tire des pas uniformément et minimise la MSE du bruit avec AdamW, au taux de 0,001. La figure~\ref{fig:code} résume ces deux chemins. Les mises à jour du réseau et les étapes inverses de génération sont deux nombres distincts.
+
+\begin{figure}[ht]
+\centering
+\fbox{\parbox{0.9\linewidth}{\centering
+\textbf{Apprentissage}\\[5pt]
+Image réelle $x_0$ $\longrightarrow$ bruitage au pas $t$ $\longrightarrow$ U-Net\\
+Bruit tiré $\varepsilon$ \quad comparé par MSE à \quad prédiction $\varepsilon_\theta(x_t,t)$\\[8pt]
+\textbf{Génération}\\[5pt]
+Bruit $x_T$ $\longrightarrow$ 1000 étapes inverses $\longrightarrow$ image générée
+}}
+\caption{Schéma du projet établi d'après \texttt{diffusion.py}, \texttt{train.py} et \texttt{reverse.py}.}
+\label{fig:code}
+\end{figure}
+
+Le GAN local utilise un vecteur latent gaussien de dimension 64, un générateur convolutionnel et un discriminateur. Une génération GAN prend un passage du générateur. Le DDPM peut aussi débruiter une image, tandis que la comparaison présentée ci-dessous concerne deux générations libres. Une même graine numérique n'implique pas des entrées identiques. Le dépôt comprend également une API et une interface dont le code décrit les vues du laboratoire \cite{code}.
+
+\input{architecture-projet.tex}
+\subsection{Protocole et résultats}
+Le checkpoint \texttt{ddpm-mnist.pt} conserve les métadonnées de l'évaluation. Le script \texttt{backend/train.py}, lignes 28--39 et 84--92, définit le calcul et son enregistrement \cite{code}. La MSE y est la somme des erreurs quadratiques sur le bruit, divisée par le nombre de pixels évalués. Le fichier indique 800 mises à jour et 256 images de test, avec une MSE de 0,0334292063 contre 0,9967010 pour la prédiction constante zéro. L'interface affiche 0,033. Ces valeurs caractérisent la prédiction du bruit et ne constituent pas une mesure directe de qualité visuelle.
+
+Le fichier \texttt{comparison.json} conserve 64 images par modèle, des lots de 16, la graine 42 et quatre fils CPU. Le script échauffe le DDPM sur quatre pas et le GAN sur un lot, puis additionne les temps de génération de chaque lot, tirage aléatoire compris. Le chargement des poids, la conversion des images et la classification sont exclus. Le DDPM utilise 1000 pas. La durée amortie est le temps total divisé par 64. Le périmètre est décrit par \texttt{backend/compare.py}, lignes 25--53 et 89--108 \cite{code}.
+
+\begin{table}[ht]
+\centering
+\caption{Comparaison archivée dans \texttt{comparison.json}. Les durées par image sont calculées à partir des durées totales.}
+\vspace{0.8em}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lrr}
+\hline
+Indicateur & DDPM & GAN\\
+\hline
+Mises à jour enregistrées & 800 & 1800\\
+Durée pour 64 images (s) & 48,1141 & 0,006340\\
+Durée amortie par image (ms) & 751,78 & 0,0991\\
+Confiance maximale moyenne & 83,00 \% & 79,74 \%\\
+Prédictions de confiance $\geq 90\,\%$ & 34/64 & 32/64\\
+\hline
+\end{tabular}
+\end{table}
+
+Le classifieur indépendant obtient, selon ce fichier, 98,13 \% sur 10000 images réelles de test. Sur des images synthétiques sans étiquette de référence, sa confiance maximale est un indice de lisibilité possible. Elle peut être élevée pour une image ambiguë. Parmi les prédictions dépassant 90 \%, 14 sont classées « 2 » côté DDPM et 12 « 3 » côté GAN. Ces effectifs filtrés ne décrivent pas toute la distribution.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{apercus.png}
+\caption{Douze premières images archivées par modèle dans les champs \texttt{previews} de \texttt{comparison.json}, dans l'ordre enregistré. Agrandissement par voisin le plus proche. La correspondance exacte avec les poids actuellement présents reste à confirmer.}
+\label{fig:apercus}
+\end{figure}
+
+\input{protocole-complement.tex}
+\subsection{Discussion}
+La figure~\ref{fig:apercus} contient des formes évocatrices de chiffres et d'autres ambiguës ou fragmentées. Ces 24 aperçus ne suffisent pas à classer les modèles. L'écart de 3,26 points de confiance moyenne ne démontre pas une supériorité perceptuelle ; aucun FID ni examen visuel systématique n'est documenté. Le GAN est plus rapide dans l'archive, ce que les 1000 passages du DDPM contre un passage du GAN aident à comprendre. Le temps GAN reste sensible aux conditions de mesure ; les durées amorties ne sont pas des latences individuelles.
+
+L'échantillon réduit, la graine unique, l'absence de répétitions, les budgets différents et les biais du classifieur limitent les conclusions. La correspondance des poids avec l'archive, le processeur, les versions, les paramètres complets d'entraînement et la révision du code restent à confirmer. Les résultats archivés ne sont pas une nouvelle expérience reproduite.
+
+\chapitre{Conclusion générale}
+\noindent\begin{minipage}{.14\textwidth}\includegraphics[width=\linewidth]{hermann.png}\end{minipage}\hfill\begin{minipage}{.82\textwidth}\small\textbf{Repère de perception.} Grille de Hermann, version Mrmw, 2020, CC0 1.0, redimensionnée \cite{grille}. L'illusion historique souligne l'écart possible entre les propriétés du stimulus et l'expérience visuelle.\end{minipage}\par\vspace{.6em}
+L'histoire du chapitre 1 montre comment acquisition, géométrie, représentations et apprentissage se sont articulés. Les notions de formation d'image, de convolution, de probabilités et de régularisation du chapitre 2 expliquent pourquoi l'observation peut être ambiguë et fournissent le cadre de l'estimation du bruit. La diffusion utilise une chaîne directe connue pour construire une tâche de prédiction de bruit. Un réseau conditionné par le temps permet ensuite de définir des transitions inverses successives. Le projet réalise cette approche sur MNIST et conserve une comparaison avec un GAN.
+
+La MSE archivée du checkpoint est inférieure à celle du témoin nul dans l'évaluation enregistrée. Le GAN est nettement plus rapide dans la comparaison disponible, sans que les mesures permettent un classement général de qualité. Les difficultés documentées concernent l'interprétation de la confiance du classifieur, l'écart de temps entre méthodes et la traçabilité des artefacts. Le dossier disponible ne permet pas d'attribuer d'autres difficultés à la réalisation du projet. Pour renforcer ces conclusions, il faudrait vérifier la provenance des artefacts, documenter le matériel, répéter les mesures sur plusieurs graines et examiner les images selon un protocole indépendant.
+
+\section*{Éléments à compléter avant remise}
+Les noms proviennent du tableau d'affectation \cite{affectation}. La date de remise et la composante restent à confirmer. Le document de la Faculté des Sciences de Rabat cité sur la couverture est la source du logo MIT, sans attester à lui seul le rattachement du groupe. Le logo UM5 est une prévisualisation fournie, associée à UM5 events ; sa provenance exacte et l'autorisation de réutilisation des deux logos restent à vérifier. Les pages officielles n'ont pas pu être consultées lors du dernier contrôle \cite{um5}. La traçabilité des artefacts et de l'environnement archivé reste incomplète (chapitre 3) ; aucune reproduction complète n'est revendiquée.

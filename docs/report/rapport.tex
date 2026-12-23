@@ -1,0 +1,180 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Tableau}
+\usepackage{lmodern}
+
+\setlength{\textwidth}{15.5cm}\setlength{\oddsidemargin}{0.4cm}\setlength{\textheight}{22cm}\setlength{\topmargin}{0cm}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+
+\definecolor{navy}{HTML}{173451}
+\definecolor{teal}{HTML}{14558A}
+
+
+
+
+
+\setlength{\parskip}{0.72em}
+\setlength{\parindent}{0pt}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.2ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\Large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.7ex plus -.4ex}{.7ex plus .1ex}{\normalfont\large\bfseries\color{teal}}}
+\makeatother
+\newcommand{\chapitre}[1]{\clearpage\refstepcounter{section}\edef\reportcurrenttarget{chapter.\thesection}\markboth{Chapitre \thesection}{Chapitre \thesection}\addcontentsline{toc}{section}{Chapitre \thesection\quad #1}\vspace*{.6cm}{\pdfdest name{chapter.\thesection} xyz\color{teal}\large\bfseries CHAPITRE \thesection\par}\vspace{.35cm}{\color{navy}\LARGE\bfseries\hyphenpenalty=10000\exhyphenpenalty=10000 #1\par}\vspace{.45cm}{\color{teal}\hrule height 1.3pt}\vspace{.7cm}}
+\makeatletter
+\def\ps@rapport{\let\@mkboth\@gobbletwo
+  \def\@oddhead{{\small\itshape\leftmark}\hfil}
+  \def\@evenhead{{\small\itshape\leftmark}\hfil}
+  \def\@oddfoot{\hfil\thepage\hfil}
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{rapport}
+\markboth{}{}
+\interlinepenalty=500
+\emergencystretch=3em
+
+\usepackage{url}
+\urlstyle{same}
+\newcommand{\sourceurl}[1]{\begingroup\leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (#1) >>}\color{blue}\url{#1}\pdfendlink\endgroup}
+\makeatletter
+\def\@bibitem#1{\item\leavevmode\raisebox{1.2em}[0pt][0pt]{\pdfdest name{bib.#1} xyz}\if@filesw \immediate\write\@auxout{\string\bibcite{#1}{\the\value{\@listctr}}}\fi\ignorespaces}
+\def\@citex[#1]#2{\leavevmode\unskip\textsuperscript{\color{blue}[{\def\@citea{}\@for\@citeb:=#2\do{\@citea\def\@citea{,\,}\edef\@citeb{\expandafter\@firstofone\@citeb\@empty}\pdfstartlink attr{/Border [0 0 0]} goto name{bib.\@citeb}\@ifundefined{b@\@citeb}{?}{\csname b@\@citeb\endcsname}\pdfendlink}}]}}
+\newcommand{\reportcontentsline}[4]{\begingroup\def\reporttarget{#4}\csname l@#1\endcsname{#2}{#3}\endgroup}
+\renewcommand{\addcontentsline}[3]{\begingroup\def\reporttype{#2}\def\subtype{subsection}\ifx\reporttype\subtype\edef\reporttarget{subsection.\thesubsection}\else\edef\reporttarget{\reportcurrenttarget}\fi\addtocontents{#1}{\protect\reportcontentsline{#2}{#3}{\thepage}{\reporttarget}}\endgroup}
+\def\l@section#1#2{\addvspace{0.65em}\@dottedtocline{1}{0em}{1.5em}{\pdfstartlink attr{/Border [0 0 0]} goto name{\reporttarget}#1\pdfendlink}{#2}}
+\def\l@subsection#1#2{\@dottedtocline{2}{1.5em}{2.3em}{\pdfstartlink attr{/Border [0 0 0]} goto name{\reporttarget}#1\pdfendlink}{#2}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.7ex plus -.4ex}{.7ex plus .1ex}{\normalfont\large\bfseries\raggedright\color{teal}\leavevmode\raisebox{1.3em}[0pt][0pt]{\pdfdest name{subsection.\thesubsection} xyz}}}
+\def\reportcurrenttarget{intro}
+% Nonfloating, indivisible figures remain at paragraph boundaries.
+\renewenvironment{figure}[1][]{\par\addvspace{.7em}\noindent\begin{minipage}{\linewidth}\def\@captype{figure}}{\end{minipage}\par\addvspace{.7em}}
+\renewenvironment{table}[1][]{\par\addvspace{.7em}\noindent\begin{minipage}{\linewidth}\def\@captype{table}}{\end{minipage}\par\addvspace{.7em}}
+\renewcommand\@makecaption[2]{\vskip 8pt\small\setbox\@tempboxa\hbox{#1 : #2}\ifdim\wd\@tempboxa>\hsize \raggedright #1 : #2\par\else\global\@minipagefalse\hb@xt@\hsize{\hfil\box\@tempboxa\hfil}\fi}
+\makeatother
+\hyphenation{ordinateur représentation apprentissage comparaison génération architecture caractéristiques}
+\newif\ifreportpages
+
+% Vignettes documentaires : source extérieure, sans renuméroter les figures du projet.
+\newcommand{\illustrecote}[4][4.4cm]{\par\noindent
+\begin{minipage}[t]{.34\linewidth}\vspace{0pt}\centering
+\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}\par\vspace{4pt}
+{\fontsize{9}{10.8}\selectfont\raggedright #3\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.62\linewidth}\vspace{0pt}\raggedright#4\end{minipage}\par\addvspace{.45em}}
+\newcommand{\illustrecotegrand}[3]{\par\noindent
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{#1}\par\vspace{4pt}
+{\fontsize{9}{10.8}\selectfont\raggedright #2\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\vspace{0pt}\raggedright#3\end{minipage}\par\addvspace{.45em}}
+
+\newcommand{\figurecote}[2]{\par\noindent\begin{minipage}[t]{.42\linewidth}\vspace{0pt}#1\end{minipage}\hfill\begin{minipage}[t]{.54\linewidth}\vspace{0pt}\raggedright #2\end{minipage}\par\addvspace{.5em}}
+
+\begin{document}
+\begin{titlepage}
+\vspace*{-1.6cm}
+\noindent\begin{minipage}[c]{.33\textwidth}\includegraphics[width=3.1cm]{logo-mit-fsr.png}\\{\tiny \leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (https://fsr.ac.ma/sites/default/files/preselections/m_ecrit/Master_IT_TAM.pdf) >>}\textcolor{blue}{Source : FSR, page 1}\pdfendlink. Droits à vérifier.}\end{minipage}\hfill
+\begin{minipage}[c]{.33\textwidth}\raggedleft\includegraphics[width=2.8cm]{logo-um5.png}\end{minipage}
+\par\vspace{0.3cm}\begin{center}{\small Université Mohammed V de Rabat}\end{center}
+\begin{center}{\color{navy}\LARGE\bfseries VISION PAR ORDINATEUR}\end{center}\vspace{0.4cm}
+\begin{center}{\color{navy}\Huge\bfseries Modèles de diffusion\\[0.25cm] principe et implémentation\par}\end{center}
+\vspace{0.8cm}
+
+\vspace{0.35cm}\begin{center}\includegraphics[width=4cm]{hermann.png}\end{center}
+\begin{center}{\small\color{navy} Grille de Hermann, Mrmw (2020), CC0 1.0, Wikimedia Commons.}\end{center}
+
+\vfill
+\noindent\begin{minipage}[t]{.54\textwidth}
+\raggedright\textbf{Réalisé par}\\[5pt]
+Abdellah El Hilaly\\
+OUAMI Jamila\\
+FATHI ZAINAB\\
+Mahdi matal
+\end{minipage}\hfill
+\begin{minipage}[t]{.38\textwidth}
+\raggedleft\textbf{Encadré par}\\[5pt]
+Pr. Ahmed Drissi el maliani
+\end{minipage}
+\vspace{1.0cm}
+\begin{center}23 décembre 2026\end{center}
+\vspace{0.1cm}
+
+
+\end{titlepage}
+\reportpagestrue
+
+\begin{abstract}
+La vision par ordinateur relie la mesure de lumière à l'estimation de propriétés des scènes. Son histoire associe acquisition numérique, géométrie, représentations et apprentissage. Ce rapport étudie ces liens à travers une problématique générale : comment interpréter ou produire une image plausible lorsque l'observation est ambiguë ou perturbée, et comment évaluer cette réponse ? Un premier chapitre historique retrace l'évolution du domaine. Le deuxième organise ses fondements : formation de l'image et bruit, convolution, tâches visuelles, géométrie, inférence probabiliste, génération et diffusion. Les équations sont accompagnées de leurs hypothèses et de l'explication des symboles ; le passage du score conditionnel au score marginal précise le lien entre débruitage et modélisation de distribution. Le troisième chapitre applique ce cadre à un dépôt DDPM sur MNIST et à une comparaison GAN archivée. La MSE conservée de 0,0334292063 évalue la prédiction du bruit, tandis que les temps archivés et les exemples visuels renseignent d'autres dimensions. Leurs protocoles et leurs limites sont distingués. Le quatrième chapitre relie les acquis théoriques aux observations locales. L'étude demeure documentaire et analytique : aucune nouvelle expérience d'entraînement n'est rapportée et la correspondance historique entre les aperçus archivés et les poids présents reste à confirmer.
+\end{abstract}
+\clearpage
+\vspace{.4cm}{\color{teal}\rule{5cm}{1pt}}
+{\small\setlength{\parskip}{0pt}\renewcommand{\baselinestretch}{0.93}\selectfont\tableofcontents}
+\newpage
+
+\input{chapitres.tex}
+
+\clearpage
+\markboth{Références}{Références}\def\reportcurrenttarget{references}\pdfdest name{references} xyz
+\addcontentsline{toc}{section}{Références}
+\begingroup
+\small\raggedright
+\begin{thebibliography}{99}
+\interlinepenalty=10000
+\setlength{\itemsep}{.35em}
+\bibitem{iconifylogos} Gil Barbara, \emph{SVG Logos}, jeu \texttt{logos} diffusé par Iconify. CC0 1.0. \sourceurl{https://github.com/gilbarbara/logos} Les droits de marque restent ceux des titulaires. Liste des icônes et fichiers conservée dans \texttt{sources-icones.json}.
+\bibitem{jang} M. Jang, H. Yoon, S. Lee, J. Kang et S. Lee, « A Comparison and Evaluation of Stereo Matching on Active Stereo Images », \emph{Sensors}, 22(9), 3332, 2022, figure 1. \sourceurl{https://doi.org/10.3390/s22093332} Licence CC BY 4.0 : \sourceurl{https://creativecommons.org/licenses/by/4.0/}
+\bibitem{niepce} J. N. Niépce, \emph{Point de vue du Gras}, vers 1826--1827, reproduction, Wikimedia Commons. Domaine public, restrictions selon les juridictions ; image redimensionnée. \leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (https://commons.wikimedia.org/wiki/File:Joseph_Niepce_First_Picture.jpg) >>}\textcolor{blue}{Notice Wikimedia Commons}\pdfendlink
+\bibitem{kirsch} National Institute of Standards and Technology, \emph{First Digital Image}, cliché commémoratif, 2007, image numérisée en 1957 par l'équipe de Russell Kirsch. Domaine public aux États-Unis en tant qu'œuvre du gouvernement fédéral ; redimensionnement. \sourceurl{https://www.nist.gov/mathematics-statistics/first-digital-image}
+\bibitem{ddim} J. Song, C. Meng et S. Ermon, « Denoising Diffusion Implicit Models », 2021. \sourceurl{https://arxiv.org/abs/2010.02502}
+\bibitem{latent} R. Rombach et al., « High-Resolution Image Synthesis with Latent Diffusion Models », CVPR 2022. \sourceurl{https://arxiv.org/abs/2112.10752}
+\bibitem{szeliski} R. Szeliski, \emph{Computer Vision: Algorithms and Applications}, Springer, 2011. \sourceurl{https://link.springer.com/book/10.1007/978-1-84882-935-0}
+\bibitem{lowe} D. G. Lowe, « Object Recognition from Local Scale-Invariant Features », ICCV, 1999. \sourceurl{https://www.cs.ubc.ca/~lowe/papers/iccv99.pdf}
+\bibitem{alexnet} A. Krizhevsky, I. Sutskever et G. Hinton, « ImageNet Classification with Deep Convolutional Neural Networks », \emph{Advances in Neural Information Processing Systems 25}, 2012, p. 1097--1105. \sourceurl{https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks}
+\bibitem{wang} J. Wang, Q. Xia et B. Xia, « Fast Image Restoration Method Based on the $L_0$, $L_1$, and $L_2$ Gradient Minimization », \emph{Mathematics}, 10(17), 3107, 2022, figure 1. \sourceurl{https://doi.org/10.3390/math10173107} Licence \sourceurl{https://creativecommons.org/licenses/by/4.0/}
+\bibitem{book} I. Goodfellow, Y. Bengio et A. Courville, \emph{Deep Learning}, MIT Press, 2016. \sourceurl{https://www.deeplearningbook.org/}
+\bibitem{lecun} Y. LeCun, L. Bottou, Y. Bengio et P. Haffner, « Gradient-Based Learning Applied to Document Recognition », Proceedings of the IEEE, 86(11), 1998. \sourceurl{https://doi.org/10.1109/5.726791}
+\bibitem{mnistimage} Suvanjanprasai, \emph{MNIST dataset example.png}, 2024, Wikimedia Commons. \sourceurl{https://commons.wikimedia.org/wiki/File:MNIST_dataset_example.png} Licence \sourceurl{https://creativecommons.org/licenses/by-sa/4.0/}
+\bibitem{um5} Université Mohammed V de Rabat, page institutionnelle « Logo de l'UM5 ». \sourceurl{https://www.um5.ac.ma/um5/node/1121}
+\bibitem{ho} J. Ho, A. Jain et P. Abbeel, « Denoising Diffusion Probabilistic Models », 2020. \sourceurl{https://arxiv.org/abs/2006.11239}
+\bibitem{unet} O. Ronneberger, P. Fischer et T. Brox, « U-Net: Convolutional Networks for Biomedical Image Segmentation », 2015. \sourceurl{https://arxiv.org/abs/1505.04597}
+\bibitem{gan} I. Goodfellow et al., « Generative Adversarial Nets », NeurIPS, 2014. \sourceurl{https://arxiv.org/abs/1406.2661}
+\bibitem{grille} Mrmw, \emph{HermannGrid.svg}, 2020, adapté de HermannGrid.gif, Wikimedia Commons, mise à disposition CC0 1.0. La grille est reproduite sans modification de contenu ; redimensionnement pour la couverture. \sourceurl{https://commons.wikimedia.org/wiki/File:HermannGrid.svg}
+\bibitem{hermann} The Illusions Index, « Hermann Grid ». Hermann a publié sur ce phénomène en 1870 ; Brewster l’avait décrit auparavant en attribuant l’observation à W. Selwyn. \sourceurl{https://www.illusionsindex.org/i/hermann-grid}
+\bibitem{affectation} \emph{Master IT\_TAM : Course Projects, Computer Vision}, tableau d'affectation, p. 1. \leavevmode\pdfstartlink attr{/Border [0 0 0]} user{/Subtype /Link /A << /S /URI /URI (https://drive.google.com/file/d/1B7rjrNLQrTX_1nODPSYzZWesi14WnMOG/view) >>}\textcolor{blue}{Document Drive}\pdfendlink
+\bibitem{consigne} Consigne originale du Projet 5, image transmise au groupe, fichier local \texttt{Projet 5 - consigne.jpeg}.
+\bibitem{code} Projet local \texttt{computer vision}, README, fichiers \texttt{backend/diffusion.py}, \texttt{unet.py}, \texttt{train.py}, \texttt{reverse.py}, \texttt{gan.py} et \texttt{compare.py}, ainsi que les fichiers archivés de résultats et de poids.
+
+\bibitem{roberts} L. G. Roberts, \emph{Machine Perception of Three-Dimensional Solids}, thèse de doctorat, MIT, 1963. Notice institutionnelle : \sourceurl{https://dspace.mit.edu/handle/1721.1/11589} Aucune figure de la thèse reproduite.
+\bibitem{hubel} D. H. Hubel et T. N. Wiesel, « Receptive fields of single neurones in the cat's striate cortex », \emph{The Journal of Physiology}, 148(3), 1959, p. 574--591. \sourceurl{https://doi.org/10.1113/jphysiol.1959.sp006308}
+\bibitem{marr} D. Marr, \emph{Vision: A Computational Investigation into the Human Representation and Processing of Visual Information}, 1982 ; réédition MIT Press, 2010. Notice de la réédition : \sourceurl{https://mitpress.mit.edu/9780262514620/vision/}
+\bibitem{foundations} A. Torralba, P. Isola et W. T. Freeman, \emph{Foundations of Computer Vision}, MIT Press, 2024, chapitre 1, sections 1.3.1--1.3.8. \sourceurl{https://visionbook.mit.edu/taxonomy.html} Référence textuelle ; aucune figure du livre reproduite.
+\bibitem{resnet} K. He, X. Zhang, S. Ren et J. Sun, « Deep Residual Learning for Image Recognition », CVPR, 2016, p. 770--778. \sourceurl{https://doi.org/10.1109/CVPR.2016.90}
+\bibitem{vit} A. Dosovitskiy et al., « An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale », ICLR, 2021, section 3. \sourceurl{https://arxiv.org/abs/2010.11929}
+\bibitem{sohl} J. Sohl-Dickstein, E. A. Weiss, N. Maheswaranathan et S. Ganguli, « Deep Unsupervised Learning using Nonequilibrium Thermodynamics », ICML, 2015. \sourceurl{https://arxiv.org/abs/1503.03585}
+\bibitem{vincent} P. Vincent, « A Connection Between Score Matching and Denoising Autoencoders », \emph{Neural Computation}, 23(7), 2011, p. 1661--1674, section 4 et annexe. \sourceurl{https://doi.org/10.1162/NECO_a_00142}
+
+\bibitem{guo} C. Guo, G. Pleiss, Y. Sun et K. Q. Weinberger, « On Calibration of Modern Neural Networks », ICML, \emph{PMLR}, 70, 2017, p. 1321--1330, section 2. Figure 1, p. 1321 : diagrammes de fiabilité recadrés (LeNet à gauche, ResNet à droite, CIFAR-100), redimensionnés. Conditions PMLR : \sourceurl{https://proceedings.mlr.press/pmlr-license-agreement.html} CC BY 4.0. \sourceurl{https://creativecommons.org/licenses/by/4.0/} \sourceurl{https://proceedings.mlr.press/v70/guo17a.html}
+
+\bibitem{yoloimage} MTheiler, \emph{Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg}, Wikimedia Commons, téléversé en 2019. Photographie annotée par YOLOv3/OpenCV ; exemple pédagogique extérieur. Redimensionnement. \sourceurl{https://commons.wikimedia.org/wiki/File:Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg} \sourceurl{https://creativecommons.org/licenses/by-sa/4.0/}
+\bibitem{neckerimage} BenFrantzDale, \emph{Necker cube.svg}, 2007, Wikimedia Commons. Schéma pédagogique, conversion SVG vers PNG et redimensionnement ; licence choisie CC BY-SA 3.0. \sourceurl{https://commons.wikimedia.org/wiki/File:Necker_cube.svg} \sourceurl{https://creativecommons.org/licenses/by-sa/3.0/}
+\bibitem{seacimage} National Institute of Standards and Technology, \emph{SEACComputer 014.jpg}, Wikimedia Commons. Fiche datée du 25 juin 1980 ; installations SEAC, sans identification démontrée du scanner de Kirsch. Redimensionnement. Domaine public aux États-Unis selon la fiche, œuvre fédérale. \sourceurl{https://commons.wikimedia.org/wiki/File:SEACComputer_014.jpg}
+\bibitem{ranconimage} F. Rançon, L. Bombrun, B. Keresztes et C. Germain, « Comparison of SIFT Encoded and Deep Learning Features for the Classification and Detection of Esca Disease in Bordeaux Vineyards », \emph{Remote Sensing}, 11(1), 1, 2019, figure 6. Première carte de points, recadrée et redimensionnée ; application moderne, pas une figure historique de Lowe. \sourceurl{https://doi.org/10.3390/rs11010001} \sourceurl{https://creativecommons.org/licenses/by/4.0/}
+\bibitem{d2limages} A. Zhang, Z. C. Lipton, M. Li et A. J. Smola, \emph{Dive into Deep Learning}, version 1.0.3, schéma GAN, chapitre 20.1 ; exemple AlexNet daté de 2023, relayé sur Commons. Extraits et redimensionnement ; conversion SVG vers PNG pour le GAN. CC BY-SA 4.0, conservée sur ces adaptations. \sourceurl{https://en-v2.d2l.ai/chapter_generative-adversarial-networks/gan.html} \sourceurl{https://commons.wikimedia.org/wiki/File:AlexNet_block_diagram.svg} \sourceurl{https://github.com/d2l-ai/d2l-en/blob/master/LICENSE}
+\bibitem{brauerimage} C. Bräuer-Burchardt, R. Ramm, P. Kühmstedt et G. Notni, « The Duality of Ray-Based and Pinhole-Camera Modeling and 3D Measurement Improvements Using the Ray-Based Model », \emph{Sensors}, 22(19), 7540, 2022, figure 1. Adaptation : libellés agrandis et traduits en français, déplacés dans un bandeau ; rayons et objet conservés. \sourceurl{https://doi.org/10.3390/s22197540} \sourceurl{https://creativecommons.org/licenses/by/4.0/}
+\bibitem{cannyimage} Babujayan, \emph{Large Scaled Forest Lizard.jpg}, 2008 ; Alar Akilbekov, \emph{Canny Walkthrough 5 Hysteresis 2026.png}, 2026, dérivé du travail de Babujayan. Wikimedia Commons, CC BY 3.0. Montage vertical et redimensionnement, sans nouveau calcul de contours. \sourceurl{https://commons.wikimedia.org/wiki/File:Large_Scaled_Forest_Lizard.jpg} \sourceurl{https://commons.wikimedia.org/wiki/File:Canny_Walkthrough_5_Hysteresis_2026.png} \sourceurl{https://creativecommons.org/licenses/by/3.0/}
+\bibitem{cepaimage} M. \v{C}epa, « Segmentation of Total Cell Area in Brightfield Microscopy Images », \emph{Methods and Protocols}, 1(4), 43, 2018, figure 5, p. 4. Image publiée extraite du PDF, redimensionnée. \sourceurl{https://doi.org/10.3390/mps1040043} \sourceurl{https://creativecommons.org/licenses/by/4.0/}
+\bibitem{bayesimage} Cmglee (CMG Lee), \emph{Bayes theorem visualisation.svg}, Wikimedia Commons, illustration pédagogique d'un exemple fictif. Recadrage de la table supérieure et fond blanc, redimensionnement ; CC BY-SA 3.0 choisie, conservée sur l'adaptation. \sourceurl{https://commons.wikimedia.org/wiki/File:Bayes_theorem_visualisation.svg} \sourceurl{https://creativecommons.org/licenses/by-sa/3.0/}
+\bibitem{luoimage} C. Luo, « Understanding Diffusion Models: A Unified Perspective », prépublication arXiv:2208.11970v1, 2022. Figures 3, p. 7 ; 5, p. 11 ; 6, p. 18. Extraits des schémas et graphiques, recadrés et redimensionnés ; transitions voisines masquées dans les détails des figures 3 et 5 ; photographies exclues des extraits. \sourceurl{https://arxiv.org/abs/2208.11970} Licence indiquée par la notice : \sourceurl{https://creativecommons.org/licenses/by/4.0/}
+\bibitem{yazdaniimage} M. Yazdani, \emph{Example architecture of U-Net for producing k 256-by-256 image masks for a 256-by-256 RGB image.png}, 2019, Wikimedia Commons. Détail du bas du réseau, repris en adaptation typographique pour la lisibilité ; blocs et connexions de l'extrait conservés, CC BY-SA 4.0. Ce n'est ni la figure de Ronneberger et al., ni le réseau local. \sourceurl{https://commons.wikimedia.org/wiki/File:Example_architecture_of_U-Net_for_producing_k_256-by-256_image_masks_for_a_256-by-256_RGB_image.png} \sourceurl{https://creativecommons.org/licenses/by-sa/4.0/}
+\bibitem{holdoutimage} Joan.domenech91, \emph{Holdout Method.jpg}, 2011, Wikimedia Commons, schéma pédagogique, redimensionnement ; CC BY-SA 3.0. \sourceurl{https://commons.wikimedia.org/wiki/File:Holdout_Method.jpg} \sourceurl{https://creativecommons.org/licenses/by-sa/3.0/}
+
+\end{thebibliography}
+\endgroup
+\end{document}
+

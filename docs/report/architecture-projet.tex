@@ -1,0 +1,52 @@
+\subsection{Technologies et circulation des données}
+Le dépôt sépare le serveur et l'interface. Le serveur est écrit en Python. FastAPI déclare les routes HTTP, Uvicorn héberge l'application, NumPy sert aux calculs numériques du bruitage et Pillow à la production des images. Les modules d'apprentissage et de génération utilisent PyTorch pour les réseaux et les tenseurs. Les versions effectivement utilisées pour les mesures archivées ne sont pas établies par ces seuls fichiers \cite{code}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\textwidth]{architecture-visuelle.jpg}
+\caption{Schéma explicatif conçu à partir du dépôt : interface, API, calculs et ressources locales. Il est distinct des captures de l'application. Logos du jeu SVG Logos de Gil Barbara, diffusé par Iconify, CC0 1.0, couleurs et tracés conservés \cite{iconifylogos}.}
+\label{fig:architecture}
+\end{figure}
+
+L'interface utilise JavaScript et JSX avec React. Vite fournit le serveur de développement et dirige les requêtes \texttt{/api} vers le serveur local. KaTeX affiche les expressions mathématiques et la feuille CSS définit la présentation. Ces rôles sont documentés par \texttt{frontend/package.json}, \texttt{vite.config.js} et les composants du répertoire \texttt{frontend/src}. Ils décrivent le code disponible, sans constituer une nouvelle vérification de chaque commande. Le verrou \texttt{frontend/package-lock.json} présent fixe notamment React et React DOM à 19.3.1, Vite à 7.3.8 et KaTeX à 0.19.1. Ces valeurs décrivent les fichiers conservés aujourd'hui ; elles ne prouvent pas les versions utilisées pour la comparaison archivée. Les fichiers Python déclarent des plages de dépendances plutôt qu'un environnement historique figé \cite{code}.
+
+
+La figure~\ref{fig:architecture} situe le navigateur entre l'utilisateur et les calculs. Pour le bruitage, la requête transporte l'identifiant de l'échantillon, l'étape et la graine. Le serveur calcule le mélange de signal et de bruit, puis construit un aperçu et les valeurs de la réponse. Le débruitage ajoute le chargement du modèle et l'itération inverse. Les données affichées dépendent de la route et du modèle disponible \cite{code}.
+
+
+
+Les figures suivantes sont des captures authentiques prises lors d'une relance locale autorisée. Elles illustrent une vérification ponctuelle de l'interface. Elles ne remplacent pas les mesures archivées décrites dans la suite et ne démontrent pas la correspondance historique entre ces dernières et les poids présents.
+
+\subsection{Analyse des choix de conception}
+Le serveur concentre les opérations numériques et la gestion des modèles. L'interface transforme les actions en requêtes et présente les réponses. Cette séparation permet de documenter les paramètres envoyés et de distinguer le calcul de son affichage. Les valeurs bornées pour l'image PNG ne doivent pas être confondues avec toutes les valeurs internes du tenseur bruité.
+
+Le catalogue MNIST et les poids occupent des rôles différents. Le premier fournit des images réelles de référence, tandis que le checkpoint contient les paramètres du réseau et des métadonnées d'évaluation. Le fichier de comparaison conserve des résultats d'une exécution distincte. L'existence simultanée de ces fichiers ne démontre pas leur correspondance historique exacte. Les chemins et versions doivent être relevés si l'expérience est reproduite.
+
+La mesure temporelle archivée doit être reliée à son périmètre. Elle concerne le calcul de lots sur CPU après un échauffement. Les accès réseau du navigateur, le chargement initial et la classification sont exclus. Un chronométrage de bout en bout de l'interface répondrait à une autre question et n'a pas été conservé dans les éléments examinés.
+
+
+\begin{figure}
+\centering
+\includegraphics[width=.96\textwidth]{capture-bruitage.png}
+\caption{Capture authentique de la vue de bruitage, agrandie pour la lecture. Chiffre 7 à $t=200$. Le panneau inférieur affiche un calcul de pixel ; les valeurs internes sont distinguées du gris après bornage. Aucun résultat archivé n'est remplacé par cette interaction.}
+\label{fig:interface}
+\end{figure}
+
+
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{capture-debruitage-detail.png}
+\caption{Capture authentique de reconstruction depuis $t=200$. Recadrage de la capture conservée : seule la zone vide inférieure a été retirée ; aucune valeur affichée n'a été modifiée. La valeur affichée de 0,033 est la MSE de prédiction du bruit enregistrée dans le checkpoint, et non la MSE de reconstruction de l'image illustrée. Une reconstruction individuelle ne démontre pas la qualité générale du modèle.}
+\label{fig:interfacedebruitage}
+\end{figure}
+
+La graine sert à initialiser les tirages aléatoires et facilite une comparaison dans un même environnement. Dans la vue de bruitage, le bruit fixé permet d'observer l'évolution des coefficients du signal et du bruit. Une graine identique utilisée par deux modèles n'implique pas que leurs espaces latents ou leurs mécanismes de génération soient comparables composante par composante.
+
+\begin{figure}
+\centering
+\includegraphics[width=\textwidth]{capture-comparaison-detail.png}
+\caption{Capture authentique d'une génération ponctuelle DDPM et GAN avec la graine 42, recadrée pour retirer la zone vide inférieure. Les temps affichés sont 6,988 s pour le DDPM et 8,159 ms pour le GAN dans cette interaction unique ; ils ne décrivent pas les 64 images archivées. Les entrées aléatoires des deux modèles sont distinctes.}
+\label{fig:interfacecomparaison}
+\end{figure}
+

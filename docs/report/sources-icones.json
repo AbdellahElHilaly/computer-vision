@@ -1,0 +1,43 @@
+{
+  "api": "https://api.iconify.design/logos.json?icons=react,vitejs,python,fastapi,pytorch-icon,numpy,javascript,css-3",
+  "collection": "logos / SVG Logos",
+  "author": "Gil Barbara",
+  "license": "CC0 1.0",
+  "license_url": "https://raw.githubusercontent.com/gilbarbara/logos/master/LICENSE.txt",
+  "upstream": "https://github.com/gilbarbara/logos",
+  "icons": {
+    "react": {
+      "id": "logos:react",
+      "sha256": "2a2b62fbf146746df0316270f3bb100951d549b75e23b569d214711f3435601c"
+    },
+    "vitejs": {
+      "id": "logos:vitejs",
+      "sha256": "da3d7638d5f61789c93d75fed7c84217df6453f856c63af97c4bbc9ba5fa8228"
+    },
+    "python": {
+      "id": "logos:python",
+      "sha256": "19b617da5100f6e9b5091216af1bdfb39994bee38c8c93113edf4da790144c2a"
+    },
+    "fastapi": {
+      "id": "logos:fastapi",
+      "sha256": "fa01801860348f9f25acfad694d6d95499529ce41360a684010a39607c88abfa"
+    },
+    "pytorch-icon": {
+      "id": "logos:pytorch-icon",
+      "sha256": "f5a0efafc9217f9fe5996104e98440d8bbd4937e0d128dbd328c17ec15eb8efa"
+    },
+    "numpy": {
+      "id": "logos:numpy",
+      "sha256": "8dddec536a41da290d4b1d832ba52ad48b00dab6099f713f695526e2ae9cdbfb"
+    },
+    "javascript": {
+      "id": "logos:javascript",
+      "sha256": "052cd103f93051fa5d23c8a4587073e32dd494feea145b4a6518770f2fc678a5"
+    },
+    "css-3": {
+      "id": "logos:css-3",
+      "sha256": "f92b5a117e10c576f5fb44e3196b86c18ecdcadb54f7ff0104f9cbb12674c488"
+    }
+  },
+  "modifications": "Dimensions de rendu seulement. Couleurs et tracés SVG conservés. Aucun script distant ni paquet installé."
+}

@@ -1,0 +1,2 @@
+# Preserve original report bytes and accept their Windows line endings.
+* -text whitespace=cr-at-eol,-blank-at-eof

@@ -95,3 +95,7 @@ la distribution `q(x_t | x_0)` du DDPM. Pour une graine donnée, le curseur
 réutilise le même bruit gaussien à chaque étape afin de faciliter la comparaison.
 Les valeurs sont bornées lors de la conversion en PNG. La vue **Bruitage**
 fonctionne sans les poids du modèle.
+
+## Rapport académique
+
+Le [rapport PDF](docs/report/rapport.pdf), ses [sources LaTeX et ressources](docs/report/) et les [crédits des illustrations](docs/report/ASSETS.md) sont conservés dans `docs/report/`. Les résultats archivés et leurs limites de traçabilité y restent explicitement distingués des captures ponctuelles.

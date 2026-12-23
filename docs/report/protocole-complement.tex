@@ -1,0 +1,12 @@
+\subsection{Lecture méthodique du protocole local}
+Le jeu de test utilisé pour la perte de bruit ne doit pas être confondu avec les 64 images générées de la comparaison. Dans le premier cas, le réseau reçoit des images réelles corrompues et la cible est connue, car le protocole a tiré le bruit. Dans le second, chaque modèle synthétise librement des images sans étiquette de référence. Le classifieur les décrit a posteriori. Ces deux évaluations ne répondent donc pas à la même question.
+
+Le témoin nul situe l'ordre de grandeur de la MSE : le checkpoint prédit mieux le bruit sur l'ensemble évalué. Cette moyenne globale ne décrit ni la dispersion par chiffre ou par pas, ni la qualité des générations. Elle ne permet pas une généralisation à d'autres jeux d'images.
+
+La comparaison fixe le nombre de sorties et la taille des lots. L'égalité de ces paramètres facilite la lecture des temps, mais les modèles n'ont ni la même architecture ni le même nombre de mises à jour. Ces budgets ne sont pas une mesure uniforme de l'effort d'entraînement : une mise à jour DDPM et une mise à jour GAN n'effectuent pas les mêmes opérations. Les chiffres archivés ne permettent pas de comparer le temps total d'entraînement ou la consommation énergétique.
+
+Les champs de confiance sont calculés après conversion des images en pixels et passage dans le classifieur. Les comptages par classe retiennent uniquement les valeurs supérieures ou égales au seuil. Une classe absente de ces comptages peut correspondre à une absence de prédictions, mais aussi à des prédictions de confiance plus faible. Une mesure de couverture devrait rapporter les classes de toutes les sorties et préciser comment sont traités les exemples ambigus.
+
+La disponibilité des poids ne certifie pas leur correspondance avec les aperçus archivés. Une reproduction ultérieure devrait consigner révision du code, empreintes des poids, commande, versions et matériel. Ces éléments sont une proposition de traçabilité et non une vérification accomplie.
+
+

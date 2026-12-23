@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  BarChart3, PanelLeftClose, PanelLeftOpen, SlidersHorizontal, Sparkles, Wand2,
+  BarChart3, Moon, PanelLeftClose, PanelLeftOpen, SlidersHorizontal, Sparkles, Sun, Wand2,
 } from "lucide-react";
 
 const sections = [
@@ -52,7 +52,16 @@ function ContextLinks({ page }) {
 
 export function LabShell({ page, sidebar, headerActions, actions, rightActions, children }) {
   const [sidebarOpen, setSidebarOpen] = useState(() => matchMedia(desktopLayout).matches);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("diffusion-theme") === "light" ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
+  });
   const ToggleIcon = sidebarOpen ? PanelLeftClose : PanelLeftOpen;
+  const ThemeIcon = theme === "dark" ? Sun : Moon;
+  const themeLabel = theme === "dark" ? "Activer le thème clair" : "Activer le thème sombre";
   const toggleLabel = sidebarOpen ? "Masquer le panneau latéral" : "Afficher le panneau latéral";
 
   useEffect(() => {
@@ -61,6 +70,15 @@ export function LabShell({ page, sidebar, headerActions, actions, rightActions, 
     media.addEventListener("change", syncSidebar);
     return () => media.removeEventListener("change", syncSidebar);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("diffusion-theme", theme);
+    } catch {
+      // The selected theme still works when browser storage is unavailable.
+    }
+  }, [theme]);
 
   return (
     <>
@@ -105,6 +123,15 @@ export function LabShell({ page, sidebar, headerActions, actions, rightActions, 
               ))}
             </div>
           ))}
+          <button
+            className="theme-toggle"
+            type="button"
+            aria-label={themeLabel}
+            title={themeLabel}
+            onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+          >
+            <ThemeIcon size={17} aria-hidden="true" />
+          </button>
         </nav>
 
         <aside id="context-sidebar" className="context-sidebar" aria-label="Panneau latéral" hidden={!sidebarOpen}>

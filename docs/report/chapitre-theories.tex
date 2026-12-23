@@ -1,0 +1,270 @@
+\subsection{Formation et représentation de l'image}
+\illustrecotegrand{illustrations-verifiees/derives/projection-lisible.pdf}{Projection centrale, Bräuer-Burchardt et al., 2022, fig. 1 ; CC BY 4.0. Libellés traduits, agrandis et déplacés en bandeau ; rayons conservés \cite{brauerimage}.}{Une scène physique émet ou réfléchit de la lumière. Le système optique et le capteur en produisent une mesure échantillonnée. La valeur d'un pixel dépend notamment de l'éclairement, des propriétés de surface, de l'optique et de la réponse du capteur. Ainsi, une variation d'intensité ne correspond pas nécessairement à une frontière d'objet : elle peut provenir d'une ombre ou d'une variation de matière \cite{szeliski}.
+
+Les rayons traversent un centre commun avant de rencontrer le plan de l'image. Ce modèle idéal explique la projection, sans représenter toutes les aberrations d'une optique réelle.}
+
+Dans un modèle de caméra à trou d'aiguille, un point de coordonnées $(X,Y,Z)$, exprimées dans le repère de la caméra, se projette idéalement en $(u,v)$ selon
+\begin{equation}
+u=f_xX/Z+c_x,\qquad v=f_yY/Z+c_y,\qquad Z>0.
+\end{equation}
+Les paramètres $f_x,f_y$ expriment la distance focale dans les unités de l'image et $(c_x,c_y)$ désigne le point principal. Une seule projection ne fournit pas la profondeur $Z$ : les points situés sur un même rayon se projettent au même endroit. La calibration et l'ajout de vues ou de connaissances préalables permettent de réduire cette ambiguïté \cite{szeliski}.
+
+L'échantillonnage spatial détermine le nombre de pixels disponibles et la quantification limite le nombre de valeurs représentables. Une structure plus fine que la résolution peut disparaître ou produire des motifs parasites. Agrandir une image par interpolation change son nombre de pixels sans créer à lui seul les informations perdues. Les méthodes de super-résolution apprennent ou imposent des hypothèses supplémentaires, ce qui rend nécessaire une distinction entre détail observé et détail estimé \cite{szeliski}.
+
+\subsection{Image numérique et observation bruitée}
+\figurecote{\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{mnist-exemple.png}
+\caption{Exemples de chiffres manuscrits du jeu de test MNIST, assemblés par Suvanjanprasai, 2024. Source Wikimedia Commons, licence CC BY-SA 4.0 \cite{mnistimage}. Image redimensionnée, sans autre modification.}
+\label{fig:mnist}
+\end{figure}}{Une image numérique peut être représentée par un tableau de valeurs. Dans une image en niveaux de gris, chaque pixel porte une intensité. Les images d'un jeu de données forment des observations d'une distribution inconnue $p_{\mathrm{data}}(x)$, que l'on cherche à approcher à partir d'un ensemble fini d'exemples \cite{book}. MNIST est un corpus de chiffres manuscrits, utilisé pour l'étude de la reconnaissance de formes \cite{lecun}. La figure~\ref{fig:mnist} montre des exemples réels et ne représente pas des sorties du projet.}
+
+
+
+Un modèle de bruit additif s'écrit $y=x+n$, où $x$ est le signal recherché, $y$ l'observation et $n$ la perturbation. Si $n\sim\mathcal N(0,\sigma^2I)$, ses composantes sont gaussiennes centrées de variance $\sigma^2$. Le débruitage consiste à estimer une image plausible à partir de $y$. Plusieurs images peuvent être compatibles avec une même observation : le problème est donc incertain, surtout lorsque le bruit domine le signal \cite{book}.
+
+
+
+\subsection{Convolution, échelle et caractéristiques}
+Une convolution discrète combine les valeurs d'un voisinage au moyen d'un noyau $K$. Pour une image $I$ et une position $(i,j)$, elle s'écrit
+\begin{equation}
+(K*I)(i,j)=\sum_{u,v}K(u,v)I(i-u,j-v).
+\end{equation}
+\illustrecote{illustrations-verifiees/derives/Canny-paire.jpg}{Photo : Babujayan, 2008 ; contours : Akilbekov, 2026, dérivé de Babujayan ; CC BY 3.0. Montage \cite{cannyimage}.}{La taille et les coefficients du noyau déterminent l'opération. Un noyau de lissage atténue certaines variations rapides, alors qu'un noyau de dérivation met en évidence des transitions d'intensité. Les conditions au bord doivent être précisées : elles peuvent changer la réponse près des limites de l'image \cite{szeliski}.
+
+La photographie et l'exemple publié de contours montrent des représentations différentes d'une même scène. L'hystérésis conserve les pixels de contour fort et les pixels de contour faible reliés à un contour fort, directement ou par une chaîne de voisins. Les contours faibles isolés sont rejetés. Cet exemple utilise un voisinage à huit connexions \cite{cannyimage}. Cette réalisation de 2026 n'est pas une figure historique de Canny.}
+
+Le gradient $\nabla I=(\partial I/\partial x,\partial I/\partial y)$ indique la direction et l'amplitude locales de variation. Un contour est souvent associé à un gradient important, mais le bruit peut aussi provoquer une forte réponse. Le lissage préalable rend la détection plus stable au prix possible d'une localisation moins précise ou de la disparition de petites structures. C'est pourquoi on examine souvent plusieurs échelles plutôt qu'un unique voisinage \cite{szeliski}.
+
+Un réseau convolutif apprend ses noyaux à partir des données. Une couche combine convolution, biais et fonction non linéaire ; des couches successives composent des représentations de plus en plus complexes. Le partage des poids limite le nombre de paramètres et favorise le traitement uniforme des positions, mais la résolution, le remplissage aux bords et les changements d'échelle influencent toujours le résultat \cite{book}.
+
+Il faut distinguer l'opération mathématique écrite ci-dessus de la corrélation croisée souvent appelée « convolution » dans les bibliothèques de réseaux : celle-ci ne retourne pas le noyau. Le noyau étant appris, les deux conventions peuvent représenter la même famille de fonctions, mais les indices ne sont pas interchangeables dans un calcul manuel. Goodfellow, Bengio et Courville précisent cette convention au chapitre 9, équations 9.4 à 9.6 \cite{book}.
+
+
+\subsection{Tâches visuelles et formulation statistique}
+\illustrecote{illustrations-verifiees/derives/YOLO.jpg}{Boîtes et classes prédites par YOLOv3. MTheiler, CC BY-SA 4.0 ; exemple Commons extérieur \cite{yoloimage}.}{La classification associe une étiquette à l'image entière. La détection associe des classes à des régions localisées. La segmentation sémantique attribue une catégorie à chaque pixel, tandis que la segmentation d'instances distingue plusieurs objets d'une même catégorie. La reconstruction estime une scène ou une image à partir d'observations ; la génération produit un échantillon à partir d'une distribution ou d'une condition. Ces tâches peuvent partager une architecture et des données, mais leurs sorties et critères d'évaluation diffèrent \cite{szeliski,unet}.
+
+La boîte localise une région et l'étiquette en propose une classe. Cet exemple pédagogique de détection n'est ni une segmentation au pixel, ni une évaluation de notre modèle.}
+
+Une approche supervisée utilise des couples $(x,y)$, où $y$ est une annotation ou une cible. Une approche auto-supervisée construit une cible à partir des données elles-mêmes. Dans le DDPM, le bruit ajouté fournit une cible connue sans annotation manuelle du bruit. L'apprentissage n'exclut cependant pas les choix de données, de normalisation et de distribution des instants \cite{ho,book}.
+
+L'erreur d'entraînement seule ne mesure pas la généralisation. Des jeux d'entraînement, de validation et de test séparés permettent respectivement d'ajuster les paramètres, de choisir les réglages et de rapporter une estimation finale. Une fuite de données ou une adaptation répétée au test peut rendre cette estimation optimiste. Un changement de distribution entre données d'apprentissage et images d'usage appelle une évaluation spécifique \cite{book}.
+
+\subsection{Segmentation et frontières de décision}
+\illustrecote{illustrations-verifiees/derives/Segmentation-Cepa.png}{Zone cellulaire segmentée, \v{C}epa, 2018, fig. 5, p. 4 ; extrait, CC BY 4.0 \cite{cepaimage}.}{La segmentation répartit les pixels en régions selon un critère défini. Les approches fondées sur les contours cherchent des changements locaux, tandis que les approches par régions exploitent une similarité interne. Un contour peu marqué ou interrompu peut rendre la séparation ambiguë. Les méthodes modernes apprises prédisent souvent des scores pour chaque pixel. Leur résultat dépend alors des annotations et de la définition des classes \cite{szeliski,unet}.
+
+Le tracé rouge délimite une zone dans une micrographie réelle publiée. Il rend la séparation région/fond observable ; il ne constitue pas une mesure d'IoU de notre projet.}
+
+Pour une segmentation binaire, une matrice de confusion distingue vrais positifs, faux positifs et faux négatifs. L'intersection sur union est définie par $\mathrm{IoU}=TP/(TP+FP+FN)$. Ici $TP$ compte les pixels correctement inclus, $FP$ les pixels inclus à tort et $FN$ les pixels omis. Ce rapport mesure le recouvrement entre une prédiction et une annotation. Il faut préciser le traitement des classes absentes et la manière de moyenner les images. Une valeur globale peut masquer des échecs sur des structures rares.
+
+Le choix d'une vérité de référence demande également de l'attention. Les contours d'un objet peuvent être contestables lorsqu'ils sont masqués ou flous. Plusieurs annotations humaines peuvent différer sans qu'une seule soit une mesure parfaite. L'évaluation gagne à documenter les critères d'annotation et les désaccords. Cette précaution est particulièrement importante lorsque les résultats servent à prendre une décision sensible.
+
+\subsection{Géométrie multi-vue et mouvement}
+\noindent\begin{minipage}[t]{.38\textwidth}
+\includegraphics[width=\linewidth]{stereo-jang.png}
+
+{\footnotesize Jang et al., figure 1, 2022, CC BY 4.0 \cite{jang}. Image redimensionnée.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.58\textwidth}
+La photographie et les cartes de profondeur comparées par Jang et ses collègues illustrent l'effet d'un motif projeté. Les panneaux (a) et (b) montrent la scène sans et avec motif. Les panneaux (c) et (d) montrent les profondeurs estimées correspondantes. Ces résultats proviennent de l'article cité et ne sont pas ceux du projet.
+\end{minipage}\par
+
+La vision stéréoscopique exploite deux images prises depuis des positions différentes. Pour une paire de caméras rectifiées, les points correspondants se recherchent sur une même ligne. Dans un modèle simplifié, la profondeur est $Z=fB/d$, où $f$ est la focale en pixels, $B$ la distance entre centres de caméra et $d$ la disparité horizontale. Cette relation suppose une géométrie calibrée. Une faible disparité rend la profondeur particulièrement sensible à une erreur d'appariement \cite{szeliski}.
+
+L'appariement peut échouer dans les régions uniformes, répétitives ou masquées. Une régularisation spatiale peut favoriser des solutions cohérentes, mais elle risque de lisser une frontière de profondeur. Dans une séquence vidéo, le flot optique décrit le déplacement apparent des motifs entre deux images. Il ne correspond pas toujours directement au mouvement tridimensionnel des objets, car il dépend aussi du mouvement de la caméra, des occultations et de l'éclairage.
+
+Ces exemples montrent la relation entre information géométrique et apprentissage. Un réseau peut estimer des correspondances ou des profondeurs, et des contraintes physiques peuvent encadrer ou vérifier ses sorties. La qualité d'une solution dépend de l'adéquation des hypothèses aux données. Une image générée plausible n'est pas pour autant une reconstruction géométriquement fidèle d'une scène mesurée.
+
+\subsection{Restaurer une image : hypothèses et compromis}
+\figurecote{\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{wang-figure1.png}
+\caption{Exemples de restauration d'images bruitées par un bruit gaussien. Rangée supérieure : images bruitées. Rangée inférieure : résultats de la méthode des auteurs. J. Wang, Q. Xia et B. Xia, figure 1, \emph{Mathematics}, 2022, CC BY 4.0 \cite{wang}. Image redimensionnée sans modification du contenu.}
+\label{fig:wang}
+\end{figure}}{Un capteur ne fournit pas toujours directement l'image idéale. Une formulation plus générale est $y=Hx+n$, où $H$ représente une dégradation connue ou supposée connue, par exemple un flou, et $n$ une perturbation. Si $H=I$, on retrouve le débruitage additif. Inverser $H$ peut amplifier le bruit ou être impossible quand certaines informations ont disparu. La solution dépend alors d'hypothèses sur les images plausibles, appelées \emph{a priori} \cite{book,wang}.}
+
+Un estimateur peut être défini par minimisation d'un compromis
+\begin{equation}
+\hat{x}=\arg\min_u\left\{\frac{1}{2\sigma^2}\|y-Hu\|_2^2+\lambda R(u)\right\}.
+\end{equation}
+Le premier terme favorise la cohérence avec l'observation dans un modèle de bruit gaussien. Le second, $R(u)$, pénalise des solutions jugées peu plausibles, et $\lambda$ règle son influence. Une régularisation forte peut effacer des détails tout en réduisant le bruit. Une régularisation faible peut préserver davantage de texture mais laisser subsister des perturbations. Ces effets dépendent du modèle, du bruit et du réglage \cite{wang}.
+
+La figure~\ref{fig:wang} présente des exemples publiés par Wang et ses collègues. Elle illustre une méthode de restauration fondée sur une régularisation de gradients. Les images inférieures sont leurs résultats de lissage et ne proviennent pas de notre DDPM. La comparaison met en évidence la nécessité d'examiner les contours et textures, au-delà de la seule diminution apparente du bruit.
+
+
+
+En présence d'une référence $x$ et d'une estimation $\hat x$, l'erreur quadratique moyenne des pixels est $\mathrm{MSE}=(1/N)\sum_{i=1}^N(x_i-\hat x_i)^2$. Elle est interprétable dans l'échelle choisie, mais ne caractérise pas toute la perception visuelle. Pour une génération libre, il n'existe pas nécessairement de référence pixel à pixel correspondant à chaque sortie. Il convient alors de compléter l'examen visuel par des mesures de distribution et de diversité, en documentant leurs hypothèses \cite{book,wang}.
+
+
+
+La figure~\ref{fig:wang4} complète le premier exemple en montrant un document textuel et plusieurs méthodes de restauration publiées dans la même étude. Les résultats illustrent un compromis entre réduction du bruit et conservation des caractères. Ils proviennent de l'article cité et ne constituent pas un résultat de notre étude.
+
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\textwidth,height=.36\textheight,keepaspectratio]{wang-figure4.png}
+\caption{Comparaison de restauration d'un document textuel bruité. De gauche à droite : original, entrée bruitée, méthode des auteurs puis méthodes de comparaison. J. Wang, Q. Xia et B. Xia, figure 4, \emph{Mathematics}, 2022, CC BY 4.0 \cite{wang}. Image redimensionnée sans modification du contenu.}
+\label{fig:wang4}
+\end{figure}
+
+\subsection{Modèles probabilistes et problèmes inverses}
+\illustrecote{illustrations-verifiees/derives/Bayes-table.png}{Table d'un exemple fictif de Bayes, Cmglee ; détail, CC BY-SA 3.0 \cite{bayesimage}.}{Une distribution conditionnelle $p(x\mid y)$ exprime les images $x$ compatibles avec une observation $y$. La règle de Bayes relie cette quantité à la vraisemblance et à l'a priori.}
+
+\begin{equation}
+p(x\mid y)=\frac{p(y\mid x)p(x)}{p(y)},\qquad
+p(y)=\int p(y\mid x)p(x)\,dx.
+\end{equation}
+La vraisemblance $p(y\mid x)$ décrit le mécanisme d'observation, et $p(x)$ représente les hypothèses sur les images avant l'observation. Le dénominateur normalise la distribution. Une estimation du maximum a posteriori maximise $p(x\mid y)$ ; elle résume la distribution par une seule solution et ne montre pas toutes les alternatives possibles \cite{book,szeliski}.
+
+Dans cet exemple fictif, $A$ désigne l'événement « être astigmate » et $B$ l'événement « porter une barbe ». Parmi les huit cas vérifiant $B$, deux vérifient $A$ : $P(A\mid B)=2/8$. Ces effectifs fictifs illustrent le conditionnement et ne sont pas des observations médicales.
+
+La fonction de coût de restauration de la section précédente correspond à une interprétation bayésienne sous des hypothèses appropriées : le terme quadratique est lié à une vraisemblance gaussienne et la pénalité à un a priori. Les coefficients ne sont pas universels. Un modèle génératif peut servir à exprimer des régularités apprises, mais sa plausibilité dépend de la distribution d'apprentissage et de son adéquation aux données considérées.
+
+\subsection{Apprentissage et génération}
+\illustrecote{illustrations-verifiees/derives/GAN-D2L.png}{Organisation d'un GAN, Zhang et al., D2L 1.0.3, fig. 20.1.1 ; conversion, CC BY-SA 4.0 \cite{d2limages}.}{L'apprentissage ajuste des paramètres $\theta$ en minimisant une perte calculée sur les exemples disponibles. La généralisation désigne la capacité d'un modèle à fonctionner sur des données qui n'ont pas servi à l'ajustement. Un ensemble de test distinct aide à l'évaluer, sans garantir à lui seul la qualité de nouvelles images \cite{book}.
+
+Le générateur transforme un bruit latent en échantillon ; le discriminateur reçoit des exemples réels ou générés. Ce schéma de livre décrit les rôles, pas les couches précises du GAN local.}
+
+Un modèle génératif définit une manière de tirer des échantillons. Pour un GAN, un générateur $G$ transforme un vecteur latent aléatoire $z$ en image, tandis qu'un discriminateur $D$ apprend à distinguer données réelles et synthétiques \cite{gan}. L'objectif théorique initial est
+\begin{equation}
+\min_G\max_D \; \mathbb E_{x\sim p_{\mathrm{data}}}[\log D(x)]
++\mathbb E_{z\sim p_z}[\log(1-D(G(z)))].
+\end{equation}
+Ici $p_z$ est la loi du latent et $D(x)$ est le score attribué à une image réelle. Cette formulation décrit la famille GAN, les variantes pratiques peuvent modifier les pertes. La qualité, la diversité et le coût de calcul répondent à des questions différentes. Un score unique ne suffit pas nécessairement à les résumer.
+
+\subsection{Chaîne directe et loi marginale}
+\illustrecote{illustrations-verifiees/derives/Luo-chaine.png}{Transitions directes $q$ et inverses $p$, Luo, fig. 3, p. 7 ; détail, transitions voisines masquées, CC BY 4.0 \cite{luoimage}.}{Un DDPM construit une chaîne de Markov qui corrompt graduellement une image $x_0$. Étant donné un calendrier $0<\beta_t<1$ pour $t=1,\dots,T$, chaque transition suit une loi gaussienne \cite{ho}.}
+
+\begin{equation}
+q(x_t\mid x_{t-1})=\mathcal N\!\left(x_t;\sqrt{1-\beta_t}\,x_{t-1},\beta_t I\right).
+\end{equation}
+Le pas courant dépend directement de l'état précédent. La matrice $I$ est l'identité et $\beta_t$ contrôle la variance ajoutée. Posons $\alpha_t=1-\beta_t$ et $\bar\alpha_t=\prod_{s=1}^{t}\alpha_s$. Alors on peut échantillonner une marginale directement par
+\begin{equation}
+x_t=\sqrt{\bar\alpha_t}\,x_0+\sqrt{1-\bar\alpha_t}\,\varepsilon,
+\qquad\varepsilon\sim\mathcal N(0,I).
+\end{equation}
+Les deux coefficients règlent les contributions respectives du signal initial et du bruit. Lorsque $\bar\alpha_t$ devient petit, la loi conditionnelle se rapproche d'une gaussienne standard. Cette formule donne la loi à un instant fixé, sans imposer à elle seule la manière de coupler les images de plusieurs instants \cite{ho}.
+
+Le chemin direct relie des états successifs, tandis que la loi marginale relie directement $x_0$ à un état bruité. Le détail ne montre qu'une transition ; la figure source représente la chaîne complète.
+
+
+La représentation directe explique aussi l'entraînement efficace. Pour construire un exemple au temps $t$, il n'est pas nécessaire de simuler les $t$ transitions précédentes : il suffit de tirer $\varepsilon$ et d'appliquer l'équation marginale. La distribution de $t$ choisie pendant l'entraînement détermine la fréquence à laquelle le réseau rencontre chaque niveau de bruit \cite{ho}. La normalisation des images, la plage des $\beta_t$ et le nombre total de pas font partie du modèle et doivent être documentés avant toute comparaison.
+
+\paragraph{Pourquoi la forme marginale est exacte.}
+La transition directe s'écrit de façon équivalente $x_t=\sqrt{\alpha_t}x_{t-1}+\sqrt{\beta_t}z_t$, avec $z_t$ gaussien standard indépendant. En remplaçant récursivement $x_{t-1}$, le coefficient de $x_0$ devient le produit des $\sqrt{\alpha_s}$, soit $\sqrt{\bar\alpha_t}$. La somme pondérée de variables gaussiennes indépendantes reste gaussienne. Sa variance est $(1-\bar\alpha_t)I$. Ces propriétés donnent la formule marginale utilisée plus haut \cite{ho}.
+
+Cette dérivation dépend de l'indépendance des bruits de transition et des choix de variance de la chaîne. Elle ne dit pas que deux appels à la formule marginale avec le même bruit forment une trajectoire de Markov. La distinction est utile pour interpréter une animation qui réutilise un bruit fixe : celle-ci facilite la comparaison visuelle, mais les dépendances entre ses images sont construites différemment.
+
+Au temps $t=0$, on pose $\bar\alpha_0=1$ et la marginale rend $x_0$. Quand $t$ augmente, le rapport entre les puissances du signal et du bruit évolue comme $\bar\alpha_t/(1-\bar\alpha_t)$ pour une normalisation simplifiée. Cette quantité sert à raisonner sur les niveaux de corruption, sans garantir que toutes les images ou toutes les composantes aient une puissance identique.
+
+\subsection{Retour stochastique et estimation du bruit}
+\illustrecote{illustrations-verifiees/derives/Luo-posterieur.png}{Comparaison des transitions inverses, Luo, fig. 5, p. 11 ; détail, transitions voisines masquées, CC BY 4.0 \cite{luoimage}.}{Le modèle génératif part d'une gaussienne $p(x_T)=\mathcal N(0,I)$ et approxime les transitions inverses par $p_\theta(x_{t-1}\mid x_t)$. Le réseau $\varepsilon_\theta(x_t,t)$ reçoit une image bruitée et son temps et prédit le bruit. Dans la paramétrisation DDPM, la moyenne correspondante est donnée ci-dessous \cite{ho}.}
+
+\begin{equation}
+\mu_\theta(x_t,t)=\frac{1}{\sqrt{\alpha_t}}
+\left(x_t-\frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\varepsilon_\theta(x_t,t)\right).
+\end{equation}
+Cette moyenne détermine la direction de la transition. La variance du processus inverse dépend du choix de paramétrisation. Une variance usuelle est $\tilde\beta_t=\beta_t(1-\bar\alpha_{t-1})/(1-\bar\alpha_t)$. On ajoute un bruit gaussien indépendant de variance $\tilde\beta_t$ pour $t>1$ et aucun bruit au dernier pas dans le choix considéré. Répéter ces opérations à partir de $x_T$ produit un échantillon, avec un coût qui dépend notamment du nombre d'étapes.
+
+Les arcs roses représentent un postérieur conditionné aussi par $x_0$, les arcs verts une transition apprise. Cette connaissance de $x_0$ sert à la dérivation de l'apprentissage et n'est pas disponible lors d'une génération libre.
+
+
+On distingue ici deux usages. En \emph{reconstruction}, l'état initial du retour est obtenu en corrompant une observation connue. En \emph{génération}, on tire directement $x_T$ selon la loi choisie. Au fort bruit, plusieurs images de départ peuvent conduire à des observations similaires. Le processus inverse peut donc produire un résultat plausible sans retrouver exactement une image particulière. La variabilité de l'échantillonnage ne constitue pas à elle seule une mesure d'incertitude calibrée \cite{ho}.
+
+\paragraph{Variance et propagation des erreurs.}
+Conditionnée à $x_t$ et à $x_0$, la transition inverse exacte de la chaîne directe est gaussienne. Sa variance $\tilde\beta_t$ dépend des coefficients du calendrier. Le générateur pratique ne connaît pas $x_0$ et remplace la moyenne inconnue par une estimation fournie indirectement par le réseau. L'échantillonnage ajoute un aléa à chaque étape retenue ; une graine fixe permet de reproduire les tirages dans un environnement identique, sans garantir l'identité des sorties entre bibliothèques ou architectures différentes \cite{ho}.
+
+Pour comprendre l'équation de la moyenne, on peut lire successivement ses facteurs : la prédiction de bruit est pondérée par le niveau de corruption, soustraite de l'état courant, puis la somme est renormalisée par $\sqrt{\alpha_t}$. Si la prédiction est erronée, l'erreur peut influencer les transitions suivantes. L'estimation de bruit sur une étape choisie aléatoirement et la qualité finale après une chaîne entière sont ainsi liées, sans être équivalentes.
+
+\subsection{U-Net, conditionnement et fonction de perte}
+\illustrecotegrand{illustrations-verifiees/derives/unet-lisible.pdf}{Détail inférieur d'un exemple U-Net de Yazdani, 2019 ; adaptation typographique, blocs et connexions conservés, CC BY-SA 4.0 \cite{yazdaniimage}.}{Le U-Net associe une voie descendante qui construit des caractéristiques à plusieurs résolutions à une voie ascendante. Des connexions transmettent des détails de l'encodeur au décodeur \cite{unet}. Dans un prédicteur de bruit conditionné par le temps, l'étape $t$ est également fournie au réseau pour qu'il adapte sa prédiction au niveau de corruption.
+
+Dans ce détail, \emph{Max pool} réduit la résolution, \emph{Up sample} l'augmente et \emph{Concat.} assemble les caractéristiques. Cet exemple de segmentation de Yazdani n'est ni la figure originale de Ronneberger ni le U-Net local ; le conditionnement temporel du DDPM n'y figure pas.}
+
+Le temps peut être codé par des fonctions sinusoïdales puis transformé par un réseau. Injecter cette représentation dans plusieurs blocs permet au même prédicteur de traiter des entrées de niveaux de bruit différents. Le conditionnement ne remplace pas l'information de l'image ; il indique dans quel contexte interpréter ses caractéristiques. Les nombres de canaux et la profondeur sont des choix d'architecture, non des propriétés obligatoires de tous les U-Net.
+
+L'entraînement par mini-lots calcule une approximation de la perte moyenne à partir d'un sous-ensemble de données. La rétropropagation calcule les dérivées et un optimiseur actualise les paramètres. Le bruit de l'estimation du gradient, la taille du lot, le taux d'apprentissage et les ressources disponibles influencent l'évolution de l'entraînement \cite{book}. Il faut distinguer les paramètres appris, les hyperparamètres choisis et les données sur lesquelles on rapporte une mesure.
+
+Ho et al. présentent l'objectif simplifié suivant \cite{ho} :
+\begin{equation}
+\mathcal L_{\mathrm{simple}}(\theta)=
+\mathbb E_{x_0,t,\varepsilon}
+\left[\|\varepsilon-\varepsilon_\theta(x_t,t)\|_2^2\right].
+\end{equation}
+L'espérance porte sur les images, les instants et le bruit tirés. La norme additionne les erreurs quadratiques des composantes, souvent moyennées en pratique. Minimiser cette perte rend la prédiction proche du bruit connu lors de la corruption simulée. Elle ne mesure pas directement la ressemblance perceptuelle des images produites après toutes les étapes inverses.
+
+\subsection{Distribution directe, score et bruit prédit}
+\illustrecote{illustrations-verifiees/derives/Luo-score.png}{Score et trajectoires de Langevin, Luo, fig. 6, panneau droit, p. 18 ; CC BY 4.0 \cite{luoimage}.}{Pour une image $x_0$ fixée, la distribution de $x_t$ est gaussienne de moyenne $\sqrt{\bar\alpha_t}x_0$ et de variance $(1-\bar\alpha_t)I$. Son score conditionnel est le gradient, par rapport à $x_t$, du logarithme de cette densité :
+\begin{equation}
+\nabla_{x_t}\log q(x_t\mid x_0)
+=-\frac{x_t-\sqrt{\bar\alpha_t}x_0}{1-\bar\alpha_t}
+=-\frac{\varepsilon}{\sqrt{1-\bar\alpha_t}}.
+\end{equation}
+Cette relation algébrique explique le lien entre prédire le bruit et estimer une direction associée à la densité bruitée. Le score conditionnel présenté ici suppose $x_0$ connu, tandis qu'à la génération le réseau ne reçoit pas cette image propre. L'entraînement moyen sur les données permet d'apprendre une fonction exploitable à partir de $x_t$ et $t$ \cite{ho}.
+
+Le champ de flèches correspond au score d'un mélange de gaussiennes ; des trajectoires partant d'un même point peuvent atteindre différents modes. Ce graphique publié illustre une distribution jouet, pas une expérience MNIST locale.}
+
+La chaîne directe, le réseau appris et l'échantillonnage jouent des rôles distincts. Le calendrier $\beta_t$ définit les niveaux de corruption. Les paramètres $\theta$ sont ajustés par la perte. La procédure inverse utilise ensuite ces deux éléments pour produire des images. Modifier le calendrier ou le nombre d'étapes peut changer la qualité et le temps ; une telle modification nécessite sa propre évaluation \cite{ho}.
+
+\paragraph{Passer du score conditionnel au score marginal.}
+La densité bruitée qui intéresse la génération intègre toutes les images propres :
+\begin{equation}
+q_t(x_t)=\int q(x_t\mid x_0)p_{\mathrm{data}}(x_0)\,dx_0.
+\end{equation}
+Pour $t>0$, sous les conditions permettant de dériver sous l'intégrale et lorsque $q_t(x_t)>0$, la dérivée logarithmique donne
+\begin{align}
+\nabla_{x_t}\log q_t(x_t)
+&=\mathbb E_{x_0\mid x_t}\!\left[\nabla_{x_t}\log q(x_t\mid x_0)\right]\\
+&=-\frac{\mathbb E[\varepsilon\mid x_t,t]}{\sqrt{1-\bar\alpha_t}}.
+\end{align}
+En effet, le facteur $q(x_t\mid x_0)p_{\mathrm{data}}(x_0)/q_t(x_t)$ est la densité a posteriori de $x_0$ sachant $x_t$. L'espérance remplace donc le score associé à une image propre particulière par sa moyenne sur les images compatibles. Cette identité explicite le passage qui ne pouvait pas être obtenu en substituant arbitrairement une image $x_0$ inconnue \cite{vincent}, section 4 et annexe ; \cite{ho}, section 3.2.
+
+Le minimiseur idéal d'une erreur quadratique conditionnelle est l'espérance conditionnelle de la cible. Avec une capacité et une optimisation idéales, $\varepsilon_\theta(x_t,t)$ approche donc $\mathbb E[\varepsilon\mid x_t,t]$, et $-\varepsilon_\theta/\sqrt{1-\bar\alpha_t}$ approche le score marginal. Un réseau fini appris sur un échantillon ne satisfait pas automatiquement cette égalité. Le score n'est ni une étiquette, ni une valeur de confiance du classifieur, ni la probabilité scalaire d'une image : c'est un vecteur qui indique une direction locale d'augmentation de log-densité.
+
+
+\subsection{Pourquoi la diffusion et quelles variantes ?}
+Les modèles de diffusion décomposent un problème de génération difficile en une suite de transitions plus simples. Le processus direct fournit des observations corrompues et des cibles de bruit connues. Le processus inverse doit néanmoins accumuler de nombreuses évaluations du réseau et sa qualité dépend de l'apprentissage, du calendrier et de l'échantillonnage \cite{ho}. Cette construction explique à la fois l'intérêt de la méthode et une partie de son coût.
+
+Des variantes modifient la trajectoire d'échantillonnage ou le nombre d'étapes. DDIM définit une famille de processus permettant notamment des trajectoires déterministes et des séquences accélérées sous certaines conditions \cite{ddim}. Une réduction du nombre d'étapes peut modifier le compromis entre temps et qualité. Elle ne permet pas de prédire la performance d'un modèle particulier sans expérience correspondante. Aucun résultat DDIM n'est attribué au projet local.
+
+Les modèles de diffusion latente opèrent dans une représentation comprimée apprise par un autoencodeur, puis reconvertissent la représentation en image \cite{latent}. Ils déplacent une partie du calcul vers un espace de dimension plus faible, mais ajoutent une étape de compression et de reconstruction. Les détails perdus par cette étape peuvent limiter la fidélité. La méthode présentée au chapitre 3 opère dans l'espace des pixels MNIST.
+
+\subsection{Évaluation de qualité et diversité}
+\illustrecote{illustrations-verifiees/derives/Luo-modes.png}{Modes d'un mélange de gaussiennes, Luo, fig. 6, panneau gauche, p. 18 ; CC BY 4.0 \cite{luoimage}.}{Une image isolée peut être plausible sans que la distribution générée couvre les différentes formes observées dans les données. À l'inverse, une variété de sorties ne garantit pas leur lisibilité. L'évaluation comporte donc au moins les dimensions de qualité individuelle, de diversité et de coût. Les mesures de distribution reposent sur une représentation des images et sur des échantillons finis : elles dépendent du choix de l'extracteur et du protocole. Les comparer exige des conditions cohérentes \cite{book}.
+
+Les reliefs rendent visible la présence de plusieurs modes. Cette illustration conceptuelle aide à penser la couverture d'une distribution ; elle ne mesure ni FID, ni diversité des images de notre projet.}
+
+La MSE entre une image générée et une image de test choisie arbitrairement ne constitue pas une mesure générale de qualité : plusieurs images différentes peuvent être valides. Une MSE de reconstruction est pertinente lorsque la sortie et la référence forment une paire définie. Pour la prédiction du bruit, la référence est le bruit synthétique tiré par le protocole ; il s'agit d'une troisième quantité distincte. Le rapport conserve ces distinctions lors de l'analyse du checkpoint.
+
+La durée d'échantillonnage dépend du matériel, des bibliothèques, de la taille des lots, de la précision numérique et des opérations incluses. Un temps total divisé par le nombre d'images décrit un coût amorti avec ce lot. Il ne représente pas nécessairement la latence d'une image produite seule. Plusieurs répétitions et un compte rendu de leur dispersion sont nécessaires pour apprécier la stabilité d'une mesure.
+
+La perte de bruit utilise une cible connue parce que la corruption a été simulée. Elle doit préciser la distribution des instants et l'agrégation sur les pixels. Une bonne moyenne ne garantit pas une bonne prédiction à chaque instant ; elle ne garantit pas non plus la couverture de tous les modes après une chaîne complète. Le choix du seuil d'un classifieur et sa calibration répondent à une autre question \cite{ho}, section 3.4.
+
+
+\subsection{Inférence, décision et calibration}
+\illustrecote{illustrations-verifiees/derives/Guo-calibration.png}{Fiabilité sur CIFAR-100 : LeNet à gauche, ResNet à droite. Guo et al., 2017, fig. 1, p. 1321 ; extrait, CC BY 4.0 \cite{guo}.}{Un classifieur peut produire des scores normalisés par une fonction softmax. La relation ci-dessous normalise les logits $a_k$ pour la classe $k$.}
+
+\begin{equation}
+p_k=\frac{\exp(a_k)}{\sum_j\exp(a_j)}.
+\end{equation}
+Les valeurs sont positives et leur somme vaut un. Elles ne sont pas automatiquement des probabilités correctement calibrées. Une calibration empirique signifie que, pour un ensemble de prédictions annoncées avec une confiance donnée, la proportion de bonnes réponses est proche de cette confiance, selon un protocole défini \cite{guo}, section 2. La confiance maximale est donc une propriété de la sortie du classifieur, à distinguer de sa justesse et de la plausibilité perceptuelle d'une génération.
+
+La diagonale correspond à l'accord entre confiance et fréquence de réussite. Les écarts colorés montrent qu'une meilleure classification n'implique pas une meilleure calibration ; ces résultats sont ceux des auteurs sur CIFAR-100.
+
+Une précision mesurée sur un jeu d'images réelles étiquetées ne permet pas de déterminer si cette propriété subsiste sur des images synthétiques, floues ou issues d'un autre domaine. L'absence d'étiquette vraie pour une génération libre rend une mesure de justesse individuelle impossible sans annotation supplémentaire. Une forte confiance peut aider au tri, mais doit être interprétée avec des exemples, des seuils et des limites explicités.
+
+La séparation entre mesure et décision est utile dans toutes les étapes du traitement. Une mesure décrit ce qui a été observé dans des conditions données. Une décision utilise cette mesure avec des critères adaptés à une application. Pour un système scientifique, documenter l'ensemble des conditions aide un lecteur à déterminer si une conclusion peut être transférée à son propre contexte \cite{book,szeliski}.
+
+
+\subsection{Protocole de comparaison et lecture critique}
+\illustrecote{illustrations-verifiees/originaux/Holdout_2011.jpg}{Séparation holdout, Joan.domenech91, 2011 ; CC BY-SA 3.0, redimensionnement \cite{holdoutimage}.}{Comparer deux modèles demande de séparer les questions. Une première question porte sur la qualité des sorties dans un environnement d'évaluation. Une deuxième concerne le coût de génération. Une troisième concerne les ressources nécessaires à l'entraînement. Des mesures cohérentes pour une question ne répondent pas nécessairement aux autres. Le choix du nombre d'exemples, du matériel et de la taille de lot doit donc être annoncé avant l'interprétation.
+
+Les libellés catalans distinguent données de test (à gauche) et d'entraînement (à droite). Ce schéma pédagogique illustre une séparation fixe ; il ne démontre pas que tous les contrôles proposés ont été réalisés dans le dépôt.}
+
+La reproductibilité suppose de distinguer la graine des générateurs aléatoires et la provenance des paramètres entraînés. Une graine fixe rend une séquence de tirages déterministe dans des conditions déterminées. Elle ne prouve pas que deux réseaux reçoivent des entrées équivalentes : une image de bruit et un vecteur latent peuvent avoir des dimensions et des distributions d'utilisation différentes. Pour estimer la variabilité d'un résultat, plusieurs graines et plusieurs répétitions sont nécessaires.
+
+Les visualisations jouent un rôle complémentaire aux métriques. Une grille complète d'échantillons, affichés dans un ordre prédéfini, permet de constater des erreurs et des répétitions. Elle ne donne pas une estimation précise de la fréquence d'un défaut sur une grande distribution. À l'inverse, une moyenne peut masquer quelques images très dégradées. Associer les deux types d'observations et les rapporter à leur taille d'échantillon aide à éviter une conclusion excessive.
+
+Enfin, les méthodes de vision opèrent dans des contextes réels qui dépassent les jeux de test standards. Le capteur, l'éclairage, la population et l'usage peuvent différer de ceux des données initiales. Un modèle construit sur des chiffres de petite taille ne fournit pas une preuve de performance sur des photographies complexes. Une étude appliquée devrait définir la population cible, les erreurs pertinentes et les limites d'usage avant le déploiement \cite{book,szeliski}.
+
